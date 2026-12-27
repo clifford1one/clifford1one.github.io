@@ -1,107 +1,62 @@
 <!doctype html>
 <html lang="es">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>clifford1one</title>
+    <link rel="icon" href="/favicon/logo-500px.ico" type="image/x-icon" />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Heebo:wght@400;500&family=Space+Grotesk:wght@500;700&display=swap"
+      rel="stylesheet"
+    />
 
-<head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>clifford1one</title>
-  <link rel="icon" href="/favicon/logo-500px.ico" type="image/x-icon">
-  <link rel="preconnect" href="https://fonts.googleapis.com" />
-  <link href="https://fonts.googleapis.com/css2?family=Press+Start+2P&family=Barlow+Condensed:wght@900&display=swap" rel="stylesheet" />
+    <link rel="stylesheet" href="style.css" />
+    <script src="script.js" defer></script>
+  </head>
 
-  <link rel="stylesheet" href="style.css" />
-  <script src="script.js" defer></script>
-</head>
+  <body>
+    <main class="grilla">
+      <!-- contenido principal de la pagina -->
+      <header>menú</header>
+      <section class="entrada">entrada</section>
 
-<body>
-  <div id="conf"></div>
-  <div id="flash"></div>
+      <!-- PROYECTOS -->
 
-  <div class="topbar">
-    <span>CLIFFORD1ONE</span>
-    <span style="color: var(--dim)">2026</span>
-  </div>
+      <!-- <div class="ego">EGOCRACIA</div> -->
+      <button class="proyecto ego" onclick="abrirProyecto('egocracia')">
+        <img src="img/ego.jpg" alt="urna de votación rodeada de campaña publicitaria" />
+        <span>EGOCRACIA</span>
+      </button>
 
-  <div class="main">
-    <!-- LINKS -->
-    <div class="links-col">
-      
-        <p class="ejemplito"> zapatillaa  </p>
+      <!-- <div class="vg">Voluntad Guiada</div> -->
+      <button class="proyecto vg" onclick="abrirProyecto('voluntad')">
+        <img src="img/vg.jpg" alt="pantalla muestra a grupos de amistades zorro, pingüino, y salamandra" />
+        <span>Voluntad Guiada</span>
+      </button>
 
-      <a class="link-item" href="https://santiagoclifford.github.io/testeo-love-yourself/" target="_blank"
-        rel="noopener">TESTEO APP*<span class="tag">LOVE YOURSELF</span></a>
-      <div class="sep"></div>
+      <!-- <div class="fps">fps555</div> -->
+      <button class="proyecto fps" onclick="abrirProyecto('fps')">
+        <img src="img/fps.webp" alt="dispositivo vestible de colocación de lentes de sol" />
+        <span>fps555</span>
+      </button>
 
-      <a class="link-item" href="https://clifford1one.github.io/portfolio/" target="_blank"
-        rel="noopener">PORTAFOLIO<span class="tag">SITIO WEB</span></a>
-      <div class="sep"></div>
-      <a class="link-item" href="https://github.com/clifford1one" target="_blank" rel="noopener">CLIFFORD1ONE<span
-          class="tag">GITHUB PROFILE</span></a>
-      <a class="link-item" href="https://github.com/santiagoClifford" target="_blank"
-        rel="noopener">SANTIAGOCLIFFORD<span class="tag">GITHUB ORG</span></a>
+      <!-- <div class="rainy">rainyDays</div> -->
+      <button class="proyecto rainy" onclick="abrirProyecto('rainy')">
+        <img src="img/rainy.png" alt="ilustración pixel art de un gato, una paloma, un perro y un conejo" />
+        <span>rainyDays</span>
+      </button>
 
-      <a class="link-item" href="https://github.com/clifford1one-corteEstudioso" target="_blank"
-        rel="noopener">DOCUMENTACIÓN<span class="tag">GITHUB ORG</span></a>
+      <!-- <div class="fmp">feelMyParanoia</div> -->
+      <button class="proyecto fmp" onclick="abrirProyecto('paranoia')">
+        <img src="img/fmp.jpg" alt="robot compuesto de engranajes que te mira fijamente" />
+        <span>feelMyParanoia</span>
+      </button>
 
-      <a class="link-item" href="https://www.linkedin.com/in/stgogaetefernandez/" target="_blank" rel="noopener">STGO
-        GAETE FDEZ<span class="tag">LINKEDIN</span></a>
+      <section class="bio">BIO</section>
+      <section class="contacto">CONTACTO</section>
+    </main>
 
-      <div class="sep"></div>
-      <a class="link-item" href="https://youtube.com/@clifford1one" target="_blank" rel="noopener">CLIFFORD1ONE<span
-          class="tag">YOUTUBE</span></a>
-      <a class="link-item" href="https://instagram.com/clifford1one" target="_blank" rel="noopener">CLIFFORD1ONE<span
-          class="tag">INSTAGRAM</span></a>
-      <div class="sep"></div>
-      <a class="link-item" href="https://editor.p5js.org/clifford1one/sketches" target="_blank"
-        rel="noopener">CLIFFORD1ONE<span class="tag">P5.JS</span></a>
-      <a class="link-item" href="https://www.crealitycloud.com/user-profile/2422989860/models" target="_blank"
-        rel="noopener">2422989aaaa aaa  860<span class="tag">CREALITY</span></a>
-    </div>
-
-    <!-- SLOT -->
-    <div class="slot-col">
-      <div class="slot-inner">
-        <div class="slot-label">★ CLIFFORD SLOTS ★</div>
-
-        <div class="machine">
-          <div class="mc tl"></div>
-          <div class="mc tr"></div>
-          <div class="mc bl"></div>
-          <div class="mc br"></div>
-
-          <div class="reels-wrap">
-            <div class="reel">
-              <div class="reel-strip" id="s0"></div>
-            </div>
-            <div class="reel">
-              <div class="reel-strip" id="s1"></div>
-            </div>
-            <div class="reel">
-              <div class="reel-strip" id="s2"></div>
-            </div>
-          </div>
-
-          <div class="info-row">
-            <span>CRED <span class="iv" id="cred">99</span></span>
-            <span>WIN <span class="iv" id="winv">0</span></span>
-          </div>
-          <div class="sst" id="st">PRESIONA "GIRAR"</div>
-        </div>
-
-        <button class="spin-btn" id="sb" onclick="doSpin()">▶ GIRAR ◀</button>
-        <!-- <div class="slot-label" style="color: #2a2a3a; font-size: 5px">
-            1 DE CADA 20 GANA
-          </div> -->
-      </div>
-    </div>
-  </div>
-
-  <div class="bottombar">
-    <div class="bottombar-label">★ ÁLBUMES FAV ★</div>
-    <div class="marquee-track">
-      <div class="marquee-content" id="mq"></div>
-    </div>
-  </div>
-</body>
-
+    <!-- FICHA -->
+    <!-- [SCRIPTS] -->
+  </body>
 </html>
