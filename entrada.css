@@ -8,41 +8,61 @@
   container-type: size; /* permite usar cqmin: 1cqmin = 1% del lado más corto de esta caja */
   view-transition-name: entrada; /* le dice al navegador qué animar */
 
-  /* dos colores sin degradado: la pared y el suelo */
+  /* la pared es lisa hasta el 60%; ahí parte el suelo, oscuro al fondo y más claro hacia adelante */
   background: linear-gradient(var(--arena) 50%, #cfc5b6 50%);
+
+  /* background: var(--rojo); */
 }
 
-/* mientras tiene esta clase, tapa toda la pantalla */
-.grilla > .completa {
-  position: fixed;
-  inset: 0; /* pegada a los cuatro bordes */
-  z-index: 10;
+/* mientras tiene esta clase, tapa toda la pantalla.
+   Solo en pantallas grandes: en el celular se ven primero los proyectos */
+@media (min-width: 801px) {
+  .grilla > .completa {
+    position: fixed;
+    inset: 0; /* pegada a los cuatro bordes */
+    z-index: 10;
+  }
 }
 
 ::view-transition-group(entrada) {
   animation-duration: 0.5s;
 }
 
+/* el nombre escrito en la pared, casi transparente */
+.entrada::before {
+  content: "clifford1one";
+  position: absolute;
+  top: 30%; /* la altura del centro del texto */
+  left: 50%;
+  translate: -50% -50%;
+  font-family: "Space Grotesk", sans-serif;
+  font-weight: 700;
+  font-size: 15cqw; /* 1cqw = 1% del ancho de la entrada */
+  line-height: 1;
+  /* color: rgb(23 20 18 / 0.07); */
+  color: var(--papel);
+}
+
 /* EL CARTEL: una hoja con un palo clavado en el suelo */
 
 .cartel {
   position: absolute;
-  bottom: 60%;
-  left: 50%;
-  translate: -50%;
+  top: calc(35% + 3cqw); /* más grande = más abajo */
+  left: 8%; /* más chico = más a la izquierda */
+  z-index: 64; /* las palomas pasan por delante */
   width: max-content;
   max-width: 64cqmin;
   padding: 2cqmin 3cqmin;
   font-family: "Space Grotesk", sans-serif;
-  font-size: max(15px, 4.6cqmin);
+  font-size: max(12px, 3.5cqmin);
   line-height: 1.15;
   text-wrap: balance; /* reparte el texto en líneas parejas */
   background: white;
-  border: 3px solid var(--negro);
-  rotate: -2deg;
+  border: 2px solid var(--negro);
+  rotate: -2deg; /* positivo se inclina a la derecha, negativo a la izquierda */
 
   /* parte acostado en el suelo, no se ve */
-  transform-origin: 50% calc(100% + 14cqh);
+  transform-origin: 50% calc(100% + 12cqh);
   transform: perspective(900px) rotateX(-90deg);
   visibility: hidden;
 }
@@ -66,7 +86,7 @@
   top: 100%;
   left: 50%;
   width: 2cqmin;
-  height: 14cqh;
+  height: 12cqh;
   background: var(--negro);
 }
 

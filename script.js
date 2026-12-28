@@ -1,15 +1,12 @@
 // hace aparecer la pagina de proyecto
 function abrirProyecto(id) {
   document.getElementById(id).showModal();
+  history.pushState("proyecto", ""); // suma un paso, para que la flecha atrás tenga dónde volver
 
   // rainyDays empieza a correr recién al abrir su ficha
   if (id === "rainy") {
-    marcoRainy.src = "rainyDays/index.html";
-  }
-
-  // lo mismo con Voluntad Guiada
-  if (id === "voluntad") {
-    marcoVoluntad.src = "voluntad/index.html";
+    // replace cambia la página del iframe sin sumar otro paso al historial
+    marcoRainy.contentWindow.location.replace("rainyDays/index.html");
   }
 }
 
@@ -22,12 +19,18 @@ function cerrarProyecto(id) {
 const marcoRainy = document.getElementById("marco-rainy");
 
 document.getElementById("rainy").addEventListener("close", function () {
-  marcoRainy.src = "about:blank";
+  marcoRainy.contentWindow.location.replace("about:blank");
 });
 
-// al cerrar la ficha de Voluntad Guiada, vacía el iframe para que pare el video
-const marcoVoluntad = document.getElementById("marco-voluntad");
+// la flecha atrás del navegador cierra la ficha en vez de salir de la página
+window.addEventListener("popstate", function () {
+  const abierta = document.querySelector("dialog[open]");
+  if (abierta) abierta.close();
+});
 
-document.getElementById("voluntad").addEventListener("close", function () {
-  marcoVoluntad.src = "about:blank";
+// si la ficha se cierra con la × o con Esc, borra el paso que se había sumado
+document.querySelectorAll("dialog").forEach(function (ficha) {
+  ficha.addEventListener("close", function () {
+    if (history.state === "proyecto") history.back();
+  });
 });

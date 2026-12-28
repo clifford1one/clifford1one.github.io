@@ -98,7 +98,7 @@ header {
 .proyecto {
   display: flex;
   flex-direction: column;
-  overflow: hidden; /* corta lo que se sale de la celda*/
+  overflow: clip; /* corta lo que se sale de la celda*/
 }
 
 .proyecto img {
@@ -153,12 +153,13 @@ header {
   transform-origin: 65% bottom; 
 }
 
-.ego img {
+/* solo la foto: la animación va sin este zoom */
+.ego .foto {
   object-fit: cover;
 
   object-position: center 25%;
   scale: 1.1;
-  /* transform-origin: 75% bottom;  */
+  transform-origin: 75% bottom; /* crece hacia arriba, así no tapa el nombre */
 
 }
 
@@ -166,6 +167,7 @@ header {
 header {
   display: flex;
   align-items: center;
+  gap: 10px; /* separa el logo del nombre */
   padding: 0 20px;
 }
 
@@ -204,7 +206,7 @@ h2 {
   display: flex;
   flex-direction: column;
   gap: 8px;
-  padding: 16px 18px;
+  padding: 10px 18px;
 }
 
 .bio h2 {
@@ -226,28 +228,40 @@ h2 {
 
 .contacto a {
   overflow-wrap: anywhere; /* el correo se corta si no cabe */
-  padding: 4px 0;
-  font-weight: 500;
+  padding: 04px 0;
+  font-weight: 450;
   text-decoration: none; /* quita el subrayado */
+  text-underline-offset: 4px; /* separa la línea del texto */
 }
 
+/* el correo y las redes se ven en negrita al pasar el mouse. Es un borde del color
+   del texto: con font-weight las letras se ensanchan y empujan a los otros links */
 .contacto a:hover {
-  color: var(--rojo);
+  -webkit-text-stroke: 0.6px;
 }
 
 /* el correo destaca porque es el link principal */
 .contacto .correo {
   font-size: 17px;
   text-decoration: underline;
-  text-underline-offset: 4px; /* separa la línea del texto */
+}
+
+/* al pasar el mouse, el correo pierde la línea */
+.contacto .correo:hover {
+  text-decoration: none;
 }
 
 /* las redes van una al lado de la otra */
 .redes {
   display: flex;
   flex-wrap: wrap; /* si no caben, bajan a otra línea */
-  gap: 5px 15px;
+  gap: 5px 15px; /* entre filas, entre links */
+  margin-top: 4px; /* separación con el correo */
   font-size: 12px;
+}
+
+.redes a {
+  padding: 0; /* así la separación la da solo el gap */
 }
 
 /* FICHAS: cada una ocupa toda la pantalla */
@@ -273,6 +287,8 @@ dialog[open] {
   position: sticky;
   top: 0;
   align-self: start;
+  height: 100vh; /* mide justo la pantalla, así nunca se corre */
+  overflow-y: hidden; /* nunca se scrollea; si la ventana es muy baja, el texto se corta */
   padding: 32px 28px;
 }
 
@@ -284,6 +300,7 @@ dialog[open] {
 /* lista de datos: el título arriba y su valor abajo */
 .datos dl {
   margin: 20px 0;
+  font-size: 14px; /* más chico que la descripción, que mide 16px */
 }
 
 .datos dt {
@@ -296,10 +313,22 @@ dialog[open] {
   padding-bottom: 12px;
 }
 
+/* links de cada proyecto, con sus puntos */
+.links {
+  list-style: disc;
+  padding-left: 18px; /* espacio para los puntos */
+  font-size: 14px; /* igual que la lista de datos */
+}
+
+.links li {
+  margin-bottom: 6px;
+}
+
 .fotos {
   background: var(--arena);
   border-left: 2px solid var(--negro);
-  padding: 32px 10%;
+  overflow: clip; /* corta lo que se sale, así los datos lo tapan */
+  min-width: 0; /* un collage ancho no agranda la columna */
 }
 
 .fotos figure {
@@ -321,14 +350,84 @@ dialog[open] {
   border: 0; /* quita el borde que trae el navegador */
 }
 
-/* rainyDays: el iframe ocupa toda la parte derecha */
-.llena {
-  padding: 0;
-}
-
+/* rainyDays: el iframe ocupa todo el ancho de la parte derecha.
+   El alto es el del dibujo (16:9) más 80px para sus botones */
 .llena iframe {
   max-width: none;
-  height: 100vh;
+  aspect-ratio: auto;
+  height: min(100vh, (100vw - 380px) * 9 / 16 + 80px);
+}
+
+/* rainyDays: una franja por pedazo de código, con el dibujo al lado */
+.franja {
+  display: grid;
+  grid-template-columns: 1fr 260px; /* código, dibujo */
+  align-items: center;
+  gap: 30px;
+  padding: 40px;
+}
+
+.franja h3 {
+  margin-bottom: 16px;
+  font: 700 22px "Space Grotesk", Arial, sans-serif;
+}
+
+.franja p {
+  max-width: 460px;
+  margin-bottom: 16px;
+}
+
+/* el código se mete en el espacio del dibujo y queda por encima.
+   290 = 260 del dibujo + 30 del gap */
+.franja pre {
+  position: relative;
+  z-index: 1; /* lo pone delante del dibujo */
+  margin-right: -290px;
+  white-space: pre-wrap; /* si una línea no cabe, sigue abajo en vez de scrollear */
+  font: 12px/1.5 "Courier Prime", monospace;
+}
+
+.franja div {
+  min-width: 0; /* deja que el código se achique en vez de empujar al dibujo */
+}
+
+.franja img {
+  width: 100%;
+  image-rendering: pixelated; /* mantiene los píxeles nítidos */
+}
+
+/* la lluvia de fondo y el gato encima */
+.lluvia {
+  position: relative; /* el gato se ubica respecto de esta caja */
+}
+
+.lluvia .gato {
+  position: absolute;
+  top: 10%; /* menos = más arriba */
+  left: 30%;
+  width: 53%;
+}
+
+/* los tres perros, uno al lado del otro */
+.estados {
+  display: grid;
+  grid-template-columns: 98fr 85fr 85fr; /* el del paraguas es un poco más ancho */
+  align-items: end;
+  gap: 10px;
+}
+
+/* la franja de los perros: el dibujo va debajo del código */
+.perros {
+  grid-template-columns: 1fr; /* una sola columna */
+}
+
+.perros pre {
+  margin-right: 0; /* ya no hay dibujo al lado */
+}
+
+.perros .estados {
+  width: min(400px, 100%); /* 400px, o menos si no caben */
+  justify-self: end; /* a la derecha. start = izquierda, center = al medio */
 }
 
 .fotos figcaption {
@@ -337,7 +436,8 @@ dialog[open] {
 }
 
 /* COLLAGE: cada pieza se ubica con left, top, width y rotate en el HTML.
-   Son porcentajes, así todo se achica junto */
+   Son porcentajes, así todo se achica junto.
+   En el HTML, width más de 100% lo hace salirse, y margin-left lo corre */
 .collage {
   position: relative; /* las piezas se ubican respecto de esta caja */
   aspect-ratio: 8 / 7;
@@ -351,13 +451,10 @@ dialog[open] {
   max-height: none; /* anula el límite de .fotos img */
 }
 
-/* la experiencia, calzada en la pantalla negra del kiosco */
-.collage iframe {
-  position: absolute;
-  left: 22.2%;
-  top: 11.3%;
-  width: 56.3%;
-  max-width: none;
+/* Voluntad Guiada: en ventanas altas crece hasta llegar abajo.
+   128 sale de su forma: 100 / 78.26 */
+#voluntad .collage {
+  min-width: 128vh;
 }
 
 /* las frases, como papelitos pegados */
@@ -370,6 +467,7 @@ dialog[open] {
 
 .cerrar {
   position: fixed; /* siempre a la vista, aunque bajes */
+  z-index: 2; /* delante del código de rainyDays */
   top: 14px;
   right: 24px;
   width: 46px;
@@ -378,4 +476,71 @@ dialog[open] {
   background: var(--papel);
   border: 2px solid var(--negro);
   border-radius: 50%;
+}
+
+/* CELULAR: esto se aplica solo si la pantalla mide 800px o menos de ancho.
+   Va al final para que le gane a lo de arriba */
+@media (max-width: 800px) {
+  /* la grilla pasa de 4 columnas a 2, con los proyectos primero */
+  .grilla {
+    grid-template-columns: 1fr 1fr;
+    grid-template-rows: 60px auto 230px 230px 160px 200px auto;
+    grid-template-areas:
+      "menu     menu"
+      "bio      bio"
+      "ego      fps"
+      "fmp      vg"
+      "rainy    rainy"
+      "yo       yo"
+      "contacto contacto";
+  }
+
+  .bio p,
+  .redes {
+    font-size: 15px; /* más grande para leer y tocar con el dedo */
+  }
+
+  /* las fichas: los datos arriba y las fotos abajo */
+  dialog[open] {
+    grid-template-columns: 1fr;
+    align-content: start; /* no estira las filas */
+  }
+
+  .datos {
+    position: static; /* los datos suben junto con la página */
+    height: auto;
+    overflow-y: visible;
+  }
+
+  #voluntad .collage {
+    min-width: 0;
+  }
+
+  .fotos {
+    border-left: 0;
+    border-top: 2px solid var(--negro);
+  }
+
+  .collage p {
+    translate: 0 -75%; /* sube el texto para que no se corte abajo */
+  }
+
+  .llena iframe {
+    height: calc(100vw * 9 / 16 + 80px);
+  }
+
+  .franja {
+    grid-template-columns: 1fr; /* el dibujo baja */
+    padding: 28px;
+  }
+
+  .franja pre {
+    margin-right: 0; /* acá el dibujo va abajo, no hace falta solaparse */
+  }
+
+  .franja > img,
+  .lluvia {
+    width: 60%;
+    margin: auto; /* centrado */
+  }
 }

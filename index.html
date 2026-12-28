@@ -3,7 +3,7 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>clifford1one</title>
+    <title>clifford1one - diseño y desarrollo</title>
     <link rel="icon" href="/favicon/logo-500px.ico" type="image/x-icon" />
 
     <!-- fuentes: Space Grotesk para los títulos, las otras para probar en el texto -->
@@ -24,15 +24,16 @@
     <main class="grilla">
       <!-- contenido principal de la pagina -->
       <header>
-        <h1>santiagoClifford</h1>
+        <img src="img/logo.svg" alt="" />
+        <h1>clifford1one</h1>
         <nav>
-          <a href="cv-santiago-gaete.pdf" target="_blank">Descargar CV ↓</a>
+          <a href="cv-santiago-gaete.pdf" target="_blank">Descargar CV</a>
         </nav>
       </header>
 
       <!-- ENTRADA: parte a pantalla completa por la clase "completa" -->
       <section class="entrada completa" id="entrada">
-        <p class="cartel"><b>¡Cuidado!</b> La rosada es alérgica al pan</p>
+        <p class="cartel"><b>¡Cuidado!</b> La rosada es celiaca</p>
 
         <!-- las palomas y las migas las crea entrada.js -->
 
@@ -45,9 +46,11 @@
       <!-- <div class="ego">EGOCRACIA</div> -->
       <button class="proyecto ego" onclick="abrirProyecto('egocracia')">
         <img
+          class="foto"
           src="img/ego.jpg"
           alt="urna de votación rodeada de campaña publicitaria"
         />
+        <img class="animacion" src="img/ego/ego-animado.webp" alt="" />
         <span>EGOCRACIA</span>
       </button>
 
@@ -112,8 +115,7 @@
           <a href="https://github.com/santiagoclifford" target="_blank">GitHub ↗</a>
           <a href="https://editor.p5js.org/clifford1one/sketches" target="_blank">p5.js ↗</a>
           <a href="https://www.instagram.com/clifford1one" target="_blank">Instagram ↗</a>
-          <a href="https://www.youtube.com/@clifford1one
-          " target="_blank">YouTube ↗</a>
+          <a href="https://www.youtube.com/@clifford1one" target="_blank">YouTube ↗</a>
         </div>
       </section>
     </main>
@@ -129,48 +131,66 @@
         </p>
         <dl>
           <dt>Dónde</dt>
-          <dd>FAAAD UDP, 2024</dd>
+          <dd>FaAAD UDP, 2024</dd>
           <dt>Equipo</dt>
           <dd>Tiare Bustos, Emilia Guerra, Santiago Gaete</dd>
+          <dt>Rol</dt>
+          <dd>Diseño de interacción, diseño de interfaces, desarrollo software</dd>
+          <dt>Herramientas utilizadas</dt>
+          <dd>Processing 5, Adobe Illustrator</dd>
         </dl>
-        <a
-          href="https://github.com/disenoUDP/dis8637-2024-2/tree/main/examen/grupo-02"
-          target="_blank"
-          >Ver documentación</a
-        >
+        <ul class="links">
+          <li><a href="https://github.com/disenoUDP/dis8637-2024-2/tree/main/examen/grupo-02" target="_blank">Documentación</a></li>
+        </ul>
       </div>
 
       <div class="fotos">
         <!-- lo que está más abajo en el código queda encima -->
-        <div class="collage">
+        <div class="collage" style="aspect-ratio: 1312 / 1674; width: 126%; margin-left: -8%">
           <img
             src="img/ego/cabina.webp"
-            alt="Cabina de votación llena de afiches de campaña"
-            style="left: -4%; top: 0%; width: 86%; rotate: -2deg"
+            alt="Interior de la cabina, lleno de afiches de campaña"
+            style="left: 4.4%; top: 0%; width: 81.6%"
           />
           <img
-            src="img/ego/candidatos.webp"
-            alt="Pantalla con los cuatro candidatos"
-            style="left: 56%; top: 6%; width: 48%; rotate: 4deg"
+            src="img/ego/exterior.webp"
+            alt="Cabina de votación vista desde afuera, con las propuestas en la pared"
+            style="left: 4.4%; top: 26.61%; width: 81.6%"
           />
           <img
             src="img/ego/mano.webp"
             alt="Mano sosteniendo el mando rojo"
-            style="left: 58%; top: 36%; width: 46%; rotate: 6deg"
+            style="left: 0%; top: 11.92%; width: 46.9%"
           />
           <img
-            src="img/ego/mando.webp"
-            alt="Mano apoyada en el mando rojo"
-            style="left: -8%; top: 50%; width: 42%; rotate: -6deg"
+            src="img/ego/diagonal.webp"
+            alt="Cabina vista en diagonal, con afiches rayados por el público"
+            style="left: 44%; top: 13.55%; width: 47%"
+          />
+          <!-- la interfaz funcionando, calzada en la pantalla de esta foto -->
+          <img
+            src="img/ego/pantalla-diagonal.webp"
+            alt=""
+            loading="lazy"
+            style="left: 67.54%; top: 30.11%; width: 12.88%"
           />
           <img
-            src="img/ego/ego-sala.jpg"
-            alt="Vista general del montaje"
-            style="left: 29%; top: 57%; width: 38%; rotate: 2deg"
+            src="img/ego/frontal.webp"
+            alt="Cabina vista de frente, con pantalla y mando"
+            style="left: 4.7%; top: 69.78%; width: 49.5%"
           />
-          <p style="left: 52%; top: 87%; width: 30%; rotate: -2deg">
-            Vista general del montaje.
-          </p>
+          <!-- lo mismo en la pantalla de esta otra -->
+          <img
+            src="img/ego/pantalla-frontal.webp"
+            alt=""
+            loading="lazy"
+            style="left: 21.47%; top: 85.04%; width: 11.31%"
+          />
+          <img
+            src="img/ego/apoyo.webp"
+            alt="Mano apoyada en el mando, sobre su soporte"
+            style="left: 54.8%; top: 65.1%; width: 34.1%"
+          />
         </div>
       </div>
 
@@ -193,75 +213,83 @@
         <dl>
           <dt>Dónde</dt>
           <dd>Museo Interactivo Mirador, Volcán 2025</dd>
-          <dt>Mi parte</dt>
-          <dd>
-            Diseño y desarrollo de la interacción, flujo de usuario y código
-          </dd>
+          <dt>Equipo</dt>
+          <!-- agregar aquí al resto del equipo -->
+          <dd>Emilia Guerra, Santiago Gaete</dd>
+          <dt>Rol</dt>
+          <dd>Diseño y desarrollo de la interacción, flujo de usuario y código</dd>
+          <dt>Herramientas utilizadas</dt>
+          <dd>p5.js, Visual Studio Code</dd>
         </dl>
-        <a href="https://github.com/clifford1one/voluntadGuiada" target="_blank"
-          >Ver documentación</a
-        >
+        <ul class="links">
+          <li><a href="https://github.com/clifford1one/voluntadGuiada" target="_blank">Documentación</a></li>
+        </ul>
       </div>
 
       <div class="fotos">
         <!-- lo que está más abajo en el código queda encima -->
-        <div class="collage" style="aspect-ratio: 100 / 86; max-width: 1160px; margin: 0 auto">
+        <div class="collage" style="aspect-ratio: 100 / 78.26; width: 108%; margin-left: -3%">
           <!-- fondo celeste -->
-          <div style="left: 7%; top: 0%; width: 56%; height: 58%; background: #5cc4e8"></div>
+          <div style="left: 0%; top: 0%; width: 100%; height: 100%; background: #5cc4e8"></div>
 
+          <!-- los otros dos resultados de la votación, detrás del kiosco -->
+          <img
+            src="img/vg/gana-humbu.webp"
+            alt="Resultado si gana Humbu: comparte un batido con Lizpi y Lizdi"
+            loading="lazy"
+            style="left: 2%; top: 0%; width: 21.5%"
+          />
+          <img
+            src="img/vg/gana-lizpi-lizdi.webp"
+            alt="Resultado si ganan Lizpi y Lizdi: todos juntos en una banca"
+            loading="lazy"
+            style="left: 62%; top: 0%; width: 38%"
+          />
           <img
             src="img/vg/pantalla.webp"
             alt="Zorro jugando a la pelota con sus amistades"
-            style="left: 62%; top: 4.6%; width: 38%"
+            style="left: 2%; top: 15.4%; width: 21.5%"
           />
           <img
             src="img/vg/boton.webp"
             alt="Mano apretando el botón del mesón"
-            style="left: 62%; top: 29.4%; width: 38%"
+            style="left: 62%; top: 27.25%; width: 38%"
           />
           <img
             src="img/vg/publico.webp"
             alt="Público frente al kiosco en el museo"
-            style="left: 62%; top: 62.5%; width: 38%"
+            style="left: 62%; top: 63.63%; width: 38%"
           />
           <img
             src="img/vg/votacion.webp"
             alt="Mano eligiendo una letra en la pantalla para votar"
-            style="left: 24%; top: 62.5%; width: 38%"
+            style="left: 24%; top: 63.63%; width: 38%"
           />
 
-          <!-- el kiosco y la experiencia van juntos, así se mueven a la vez -->
-          <div style="left: 12%; top: 4.6%; width: 58%">
-            <img
-              src="img/vg/kiosco.webp"
-              alt="Kiosco naranja y verde con pantalla y mesón"
-              style="width: 100%"
-            />
-            <iframe
-              id="marco-voluntad"
-              title="Voluntad Guiada interactiva"
-            ></iframe>
-          </div>
+          <img
+            src="img/vg/kiosco.webp"
+            alt="Kiosco naranja y verde con pantalla y mesón"
+            style="left: 16%; top: 0%; width: 58%"
+          />
+          <!-- la experiencia funcionando, calzada en la pantalla del kiosco -->
+          <img
+            src="img/vg/pantalla-loop.webp"
+            alt=""
+            loading="lazy"
+            style="left: 28.6%; top: 8%; width: 32.65%"
+          />
 
           <img
             src="img/vg/personajes.webp"
             alt="Zorro, pingüino y salamandras"
-            style="left: 0%; top: 47%; width: 19.5%"
+            style="scale: -1.4 1.4; left: 3.5%; top: 40%; width: 19.5%"
           />
           <img
             src="img/vg/lagartijas.webp"
             alt="Lizpi y Lizdi"
-            style="left: 56%; top: 83%; width: 13%"
+            style="left: 56%; top: 84%; width: 13%"
           />
-          <img
-            src="img/vg/pinguino.webp"
-            alt="Humbu"
-            style="left: 92%; top: 78%; width: 11%"
-          />
-          <p style="left: 0%; top: 95.5%; width: 46%; max-width: max-content">
-            Haz clic en la pantalla para empezar, o
-            <a href="voluntad/index.html" target="_blank">ábrela en grande</a>.
-          </p>
+
         </div>
       </div>
 
@@ -282,25 +310,24 @@
           con un interruptor de 3 estados y un motorreductor.
         </p>
         <dl>
-          <dt>Dónde</dt>
-          <dd>FAAAD UDP, 2025</dd>
           <dt>Equipo</dt>
-          <dd>Sebastián Sáez, Anaís Marchhausen, Santiago Gaete</dd>
-          <dt>Mi parte</dt>
+          <dd>Sebastián Sáez, Anaís Marschhausen, Santiago Gaete</dd>
+          <dt>Rol</dt>
           <dd>Diseño de la PCB, modelado e impresión 3D y ergonomía</dd>
+          <dt>Herramientas utilizadas</dt>
+          <dd>KiCad, Tinkercad, Rhinoceros, Creality Slicer</dd>
         </dl>
-        <a
-          href="https://github.com/disenoUDP/dis8644-2025-1-proyectos/tree/main/00-examen/grupo-06"
-          target="_blank"
-          >Ver documentación</a
-        >
+        <ul class="links">
+          <li><a href="https://github.com/disenoUDP/dis8644-2025-1-proyectos/tree/main/00-examen/grupo-06" target="_blank">Documentación</a></li>
+          <li><a href="https://github.com/disenoUDP/dis8644-2025-1-proyectos/blob/main/00-examen/grupo-06/README.md#bom-bill-of-materials" target="_blank">BOM)</a></li>
+        </ul>
       </div>
 
       <div class="fotos">
         <!-- lo que está más abajo en el código queda encima -->
         <div
           class="collage"
-          style="aspect-ratio: 454 / 708; max-width: 640px; margin: 0 auto"
+          style="aspect-ratio: 454 / 708; width: 115%; margin-left: -3%"
         >
           <img
             src="img/fps/fps-proto.jpg"
@@ -310,7 +337,7 @@
           <img
             src="img/fps/fps-pcb.jpg"
             alt="Placa roja con sus componentes"
-            style="left: 3.7%; top: 63.6%; width: 87.5%"
+            style="left: 0%; top: 63.6%; width: 91.2%"
           />
           <!-- el fondo rojo de la persona con el celular -->
           <div
@@ -335,9 +362,20 @@
           <img
             src="img/fps/lentes.webp"
             alt="Lentes de sol montados en un arnés con motor"
-            style="left: 63.4%; top: 24%; width: 36.6%"
+            style="left: 57%; top: 24%; width: 34%"
           />
         </div>
+
+        <!-- el esquemático, debajo del collage. Al hacer clic se abre en grande.
+             El margin-top es lo que la foto de la placa se sale del collage -->
+        <a href="img/fps/esquematico.png" target="_blank">
+          <img
+            src="img/fps/esquematico.png"
+            alt="Esquemático del circuito, con un 555 y un L293D que mueven el motorreductor"
+            loading="lazy"
+            style="width: 100%; max-height: none; margin-top: 2.6%"
+          />
+        </a>
       </div>
 
       <button
@@ -357,19 +395,104 @@
           lluvia y estímulos leves que ayudan a mantener la concentración.
         </p>
         <dl>
-          <dt>Año</dt>
-          <dd>2025</dd>
-          <dt>Hecho con</dt>
-          <dd>p5.js</dd>
+          <dt>Equipo</dt>
+          <dd>Proyecto individual</dd>
+          <dt>Herramientas utilizadas</dt>
+          <dd>p5.js, Aseprite </dd>
         </dl>
-        <a href="https://github.com/clifford1one/rainyDays" target="_blank"
-          >Ver documentación</a
-        >
+        <ul class="links">
+          <li><a href="https://github.com/clifford1one/rainyDays" target="_blank">Documentación</a></li>
+
+          <li><a href="https://editor.p5js.org/clifford1one/full/HkDAqxIUR" target="_blank">Abrir en p5.js</a></li>
+        </ul>
       </div>
 
       <div class="fotos llena">
         <!-- un iframe muestra otra página dentro de esta. script.js le dice cuál -->
         <iframe id="marco-rainy" title="rainyDays interactivo"></iframe>
+
+        <!-- pedazos del código (de rainyDays/sketch.js) y lo que hace cada uno.
+             El texto dentro de <pre> va pegado a la izquierda porque respeta los espacios -->
+        <div class="franja" style="background: #bbbdf6">
+          <div>
+            <h3>Cada 4 cuadros nace una gota</h3>
+            <pre><code>function hacerLluvia(canil) {
+  if (frameCount % 4 == 0) {
+    gotas.push({
+      x: random(canil * 160, (canil + 1) * 160),
+      y: 0,
+      canil: canil,
+    });
+  }
+}</code></pre>
+          </div>
+          <img src="img/rainy/lluvia-paloma.webp" alt="Paloma triste bajo la lluvia" loading="lazy" />
+        </div>
+
+        <div class="franja" style="background: #9893da">
+          <div>
+            <h3>Las gotas caen y desaparecen</h3>
+            <pre><code>for (let i = 0; i &lt; gotas.length; i++) {
+  fill(90, 90, 250);
+  ellipse(gotas[i].x, gotas[i].y, 3, 10);
+  gotas[i].y += 5;
+  // cuando las gotas salen del canvas, se eliminan
+  if (gotas[i].y > height) {
+    gotas.splice(i, 1);
+    i--;
+  }
+}</code></pre>
+          </div>
+          <img src="img/rainy/lluvia-conejo.webp" alt="Conejo triste bajo la lluvia" loading="lazy" />
+        </div>
+
+        <div class="franja perros" style="background: #5b5c9e; color: white">
+          <div>
+            <h3>Cada personaje tiene tres estados</h3>
+            <pre><code>if (parawa[i]) {
+  // Versión con paraguas
+  image(washintonParawa, x - 6.5, height / 2 - 64.5, 98.2, 124.5);
+} else if (lloviendo[i]) {
+  // Versión triste, cuando llueve sin paraguas
+  image(washintonSad, x, height / 2 - 30, 85, 90);
+} else {
+  // Versión neutral/feliz
+  image(washinton, x, height / 2 - 30, 85, 90);
+}</code></pre>
+          </div>
+          <div class="estados">
+            <img src="rainyDays/assets/images/cuteDog-parawa.png" alt="Perro con paraguas" />
+            <img src="rainyDays/assets/images/cuteDog-sad.png" alt="Perro triste" />
+            <img src="rainyDays/assets/images/cuteDog-pixel.png" alt="Perro feliz" />
+          </div>
+        </div>
+
+        <div class="franja" style="background: #4f5b86; color: white">
+          <div>
+            <h3>Más lluvia, más fuerte suena</h3>
+            <p>
+              Cada personaje bajo la lluvia sube un 25% el volumen. Si llueve
+              sobre los cuatro, suena al máximo.
+            </p>
+            <pre><code>let seccionesLluvia = 0;
+for (let i = 0; i &lt; 4; i++) {
+  if (lloviendo[i]) seccionesLluvia++;
+}
+
+// esta parte fue hecha con ayuda de deepseek
+// lerp sirve para que la variación de volumen sea paulatina
+if (seccionesLluvia > 0) {
+  volumenLluvia = lerp(volumenLluvia, seccionesLluvia * 0.25, 0.1);
+} else {
+  volumenLluvia = lerp(volumenLluvia, 0, 0.1);
+}
+xubasco.setVolume(volumenLluvia);</code></pre>
+          </div>
+          <div class="lluvia">
+            <img src="img/rainy/lluvia-sola.webp" alt="" loading="lazy" />
+            <img class="gato" src="rainyDays/assets/images/cuteCat-sad.png" alt="Gato triste bajo la lluvia" />
+          </div>
+        </div>
       </div>
 
       <button
@@ -390,83 +513,107 @@
         </p>
         <dl>
           <dt>Dónde</dt>
-          <dd>FAAAD UDP, 2025</dd>
+          <dd>FaAAD UDP, 2025</dd>
           <dt>Equipo</dt>
           <dd>Félix Rodríguez, Santiago Gaete</dd>
-          <dt>Mi parte</dt>
-          <dd>Sistema de engranajes, modelado 3D, armado y bocetos</dd>
-          <dt>Hecho con</dt>
-          <dd>
-            3 servomotores, 2 sensores ultrasónicos, Arduino e impresión 3D
-          </dd>
+          <dt>Rol</dt>
+          <dd>Modelado 3D, diseño y fabricación sistema de engranajes, diseño del circuito electrónico</dd>
+          <dt>Herramientas utilizadas</dt>
+          <dd>Rhinoceros, Fusion 360, Creality Slicer, Arduino IDE</dd>
         </dl>
-        <a
-          href="https://github.com/disenoUDP/dis8645-2025-2-procesos/tree/main/00-proyecto-02/grupo-06"
-          target="_blank"
-          >Ver documentación</a
-        >
+        <ul class="links">
+          <li><a href="https://github.com/disenoUDP/dis8645-2025-2-procesos/tree/main/00-proyecto-02/grupo-06" target="_blank">Documentación</a></li>
+        </ul>
       </div>
 
       <div class="fotos">
         <!-- lo que está más abajo en el código queda encima -->
-        <div class="collage" style="aspect-ratio: 4 / 5">
+        <div class="collage" style="aspect-ratio: 1000 / 2506; width: 108%; margin-left: -3%">
+          <!-- la mitad de abajo: fotos rectas, una al lado de la otra -->
+          <img
+            src="img/paranoia/mesa.webp"
+            alt="Mesa llena de piezas rojas mientras se arma el robot"
+            loading="lazy"
+            style="scale:1.3; left: 7%; top: 47%; width: 94%"
+          />
+                    <img
+            src="img/paranoia/armado.webp"
+            alt="Manos conectando un servomotor a la base del robot"
+            loading="lazy"
+            style="scale:1.3; left: 38%; top: 68.83%; width: 58%"
+          />
+          <img
+            src="img/paranoia/prueba-engranajes.webp"
+            alt="Una mano mueve la cremallera y el sensor gira"
+            loading="lazy"
+            style="left: 2%; top: 66%; width: 36%"
+          />
+
+          <img
+            src="img/paranoia/lineas.webp"
+            alt="Dibujo de líneas de los sensores conectados por una cremallera"
+            loading="lazy"
+            style="left: 38%; top: 86.19%; width: 58%"
+          />
+          <img
+            src="img/paranoia/croquis-ojos.webp"
+            alt="Primer boceto de los ojos, hecho a mano"
+            loading="lazy"
+            style="left: 2%; top: 92.78%; width: 36%"
+          />
+
+          <!-- la mitad de arriba -->
           <img
             src="img/paranoia/escritorio.webp"
             alt="Escritorio lleno de piezas y herramientas"
-            style="left: -7%; top: 0%; width: 92%; rotate: -2deg"
+            style="left: -7%; top: -9%; width: 92%; rotate: -2deg"
           />
           <img
             src="img/paranoia/robot-animado.webp"
             alt="El robot mueve los ojos y mira a la cámara"
-            style="left: 64%; top: 3%; width: 36%; rotate: 4deg"
+            style="left: 60%; top: 1.5%; width: 36%; rotate: 4deg"
           />
           <img
-            src="img/paranoia/01-croquis.jpg"
-            alt="Croquis a mano de los ojos y la mesa"
-            style="left: -6%; top: 42%; width: 50%; rotate: -4deg"
+            src="img/paranoia/piezas.webp"
+            alt="Piezas del robot desarmado sobre la mesa de trabajo"
+            style="scale: 1.5; left: -6%; top: 22%; width: 50%; rotate: -4deg"
           />
           <img
             src="img/paranoia/03-render.jpg"
             alt="Render blanco del mecanismo"
-            style="left: 46%; top: 50%; width: 52%; rotate: 3deg"
+            style="left: 43%; top: 20%; width: 52%; rotate: 3deg"
           />
           <img
             src="img/paranoia/robot.webp"
             alt="Robot rojo de engranajes con dos ojos"
-            style="left: 4%; top: 6%; width: 60%; rotate: -3deg"
+            style="left: 4%; top: 2.99%; width: 60%; rotate: -3deg"
           />
           <img
             src="img/paranoia/02-engranajes.jpg"
             alt="Mano acomodando engranajes impresos en 3D"
-            style="left: -6%; top: 73%; width: 52%; rotate: 3deg"
+            style="left: -6%; top: 36.41%; width: 52%; rotate: 3deg"
           />
           <img
             src="img/paranoia/04-prueba.webp"
             alt="Prototipo rojo del mecanismo en movimiento"
-            style="left: 66%; top: 66%; width: 34%; rotate: -4deg"
+            style="left: 66%; top: 32.92%; width: 34%; rotate: -4deg"
           />
           <img
             src="img/paranoia/engranajes.webp"
             alt="Dos engranajes rojos y un servomotor azul"
-            style="left: 34%; top: 64%; width: 34%; rotate: 8deg"
+            style=" scale:1.4; left: 6%; top: 86%; width: 34%; rotate: 8deg"
           />
           <img
             src="img/paranoia/cremallera.webp"
             alt="Engranajes con una cremallera"
-            style="left: -9%; top: 58%; width: 24%; rotate: -10deg"
+            style="left: 0%; top: 28.93%; width: 24%; rotate: -10deg"
           />
-          <p style="left: 14%; top: 56%; width: 30%; rotate: -2deg">
-            Al principio reaccionaba al sonido. Los micrófonos nos dieron problemas y descartamos la idea.
-          </p>
-          <p style="left: 70%; top: 57%; width: 30%; rotate: 2deg">
-            Render del mecanismo con los sensores y la estructura.
-          </p>
-          <p style="left: 10%; top: 95%; width: 34%; rotate: -2deg">
-            Diseñé un mecanismo de engranajes para mover los distintos servos.
-          </p>
-          <p style="left: 54%; top: 95%; width: 30%; rotate: 2deg">
-            Sexta versión del mecanismo, ya con un movimiento fluido.
-          </p>
+          <img
+            src="img/paranoia/slicer.webp"
+            alt="Engranajes y cremalleras listos para imprimir en 3D"
+            loading="lazy"
+            style="scale:1.1; left: 38%; top: 34%; width: 36%; rotate: 6deg"
+          />
         </div>
       </div>
 

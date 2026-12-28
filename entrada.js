@@ -91,7 +91,7 @@ function pasear() {
   if (paloma.ocupada || paloma.muerta) return;
 
   const x = entre(paloma.x + azar(-9, 9), 10, 90);
-  const y = entre(paloma.y + azar(-5, 5), 16, 42);
+  const y = entre(paloma.y + azar(-5, 5), 16, 36);
   darSalto(paloma, x, y);
 }
 
@@ -112,7 +112,7 @@ function tirarPan(evento) {
   // cae cerca de donde apuntaste, no exacto, y siempre en el suelo
   tirarMiga(
     entre(x + azar(-DESVIO, DESVIO), 10, 90),
-    entre(y + azar(-DESVIO, DESVIO), 16, 40)
+    entre(y + azar(-DESVIO, DESVIO), 16, 36)
   );
 
   // el primer pan te hace entrar, y después llega el aviso
@@ -268,7 +268,7 @@ function achicar() {
 
 // se reparten a lo ancho para que no partan amontonadas
 for (let i = 1; i <= CANTIDAD; i++) {
-  crearPaloma("azul", (100 / (CANTIDAD + 1)) * i, azar(16, 42));
+  crearPaloma("azul", (100 / (CANTIDAD + 1)) * i, azar(16, 36));
 }
 
 if (!pocoMovimiento) {

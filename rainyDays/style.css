@@ -34,8 +34,8 @@ canvas {
   min-width: 170px; /* así no cambia de ancho al cambiar el texto */
   min-height: 44px;
   font: 500 16px Barlow, sans-serif;
-  color: #171412;
-  background: #f2f0ec;
+  color: white;
+  background: #595959; /* el gris de las teclas del juego */
   border: 2px solid #171412;
   border-radius: 99px;
   cursor: pointer;

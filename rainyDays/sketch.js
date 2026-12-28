@@ -169,6 +169,11 @@ function dibujarLluvia() {
 //https://p5js.org/reference/p5/splice/
 
 function keyPressed() {
+  // Esc cierra la ficha, que está en la página de afuera
+  if (keyCode === ESCAPE && parent !== window) {
+    parent.cerrarProyecto("rainy");
+  }
+
   // vulnerar personaje
   if (key == "1") lloviendo[0] = !lloviendo[0];
   if (key == "2") lloviendo[1] = !lloviendo[1];
