@@ -1,0 +1,15 @@
+body {
+  margin: 0;
+  overflow: hidden;
+  background: black;
+}
+
+/* el sketch siempre mide 1280 x 720, y aquí se achica o agranda entero.
+   min() elige el menor, para que quepa a lo ancho y a lo alto.
+   !important porque p5 escribe el tamaño directo en cada elemento */
+canvas,
+video {
+  display: block;
+  width: min(100vw, 177.78vh) !important;
+  height: min(56.25vw, 100vh) !important;
+}

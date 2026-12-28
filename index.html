@@ -1,106 +1,653 @@
 <!doctype html>
 <html lang="es">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>clifford1one - diseño y desarrollo</title>
+    <link rel="icon" href="/favicon/logo-500px.ico" type="image/x-icon" />
 
-<head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>clifford1one</title>
-  <link rel="icon" href="/favicon/logo-500px.ico" type="image/x-icon">
-  <link rel="preconnect" href="https://fonts.googleapis.com" />
-  <link href="https://fonts.googleapis.com/css2?family=Press+Start+2P&family=Barlow+Condensed:wght@900&display=swap"
-    rel="stylesheet" />
+    <!-- vista previa al compartir el link (WhatsApp, LinkedIn...). La imagen necesita el link completo -->
+    <meta name="description" content="Hago experiencias interactivas, máquinas y software. También enseño código." />
+    <meta property="og:title" content="clifford1one - diseño y desarrollo" />
+    <meta property="og:description" content="Hago experiencias interactivas, máquinas y software. También enseño código." />
+    <meta property="og:image" content="https://clifford1one.github.io/img/preview.jpg" />
+    <meta property="og:url" content="https://clifford1one.github.io/" />
+    <meta property="og:type" content="website" />
+    <meta name="twitter:card" content="summary_large_image" />
 
-  <link rel="stylesheet" href="style.css" />
-  <script src="script.js" defer></script>
-</head>
+    <!-- fuentes: Space Grotesk para los títulos, Barlow para el texto, Courier Prime para el código -->
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;700&family=Barlow:wght@400;500&family=Courier+Prime&display=swap"
+      rel="stylesheet"
+    />
 
-<body>
-  <div id="conf"></div>
-  <div id="flash"></div>
+    <link rel="stylesheet" href="style.css" />
+    <link rel="stylesheet" href="entrada.css" />
+    <script src="script.js" defer></script>
+    <script src="entrada.js" defer></script>
+  </head>
 
-  <div class="topbar">
-    <span>CLIFFORD1ONE</span>
-    <span style="color: var(--dim)">2026</span>
-  </div>
+  <body>
+    <main class="grilla">
+      <!-- contenido principal de la pagina -->
+      <header>
+        <img src="img/logo.svg" alt="" />
+        <h1>clifford1one</h1>
+        <nav>
+          <a href="cv-santiago-gaete.pdf" target="_blank">Descargar CV</a>
+        </nav>
+      </header>
 
-  <div class="main">
-    <!-- LINKS -->
-    <div class="links-col">
+      <!-- ENTRADA: parte a pantalla completa por la clase "completa" -->
+      <section class="entrada completa" id="entrada">
+        <p class="cartel"><b>¡Cuidado!</b> La rosada es celiaca</p>
 
-      <!-- <a class="link-item" href="https://santiagoclifford.github.io/testeo-love-yourself/" target="_blank"
-        rel="noopener">TESTEO APP*<span class="tag">LOVE YOURSELF</span></a>
-      <div class="sep"></div> -->
+        <!-- las palomas y las migas las crea entrada.js -->
 
-      <a class="link-item" href="https://clifford1one.github.io/portfolio/" target="_blank"
-        rel="noopener">PORTAFOLIO<span class="tag">SITIO WEB</span></a>
-      <div class="sep"></div>
-      <a class="link-item" href="https://github.com/clifford1one" target="_blank" rel="noopener">CLIFFORD1ONE<span
-          class="tag">GITHUB PROFILE</span></a>
-      <a class="link-item" href="https://github.com/santiagoClifford" target="_blank"
-        rel="noopener">SANTIAGOCLIFFORD<span class="tag">GITHUB ORG</span></a>
+        <!-- en el celular no hay cursor, así que el pan se ve aquí -->
+        <button class="pan"><img src="img/pan.png" alt="Tirar pan" /></button>
+      </section>
 
-      <a class="link-item" href="https://github.com/clifford1one-corteEstudioso" target="_blank"
-        rel="noopener">DOCUMENTACIÓN<span class="tag">GITHUB ORG</span></a>
+      <!-- PROYECTOS -->
 
-      <a class="link-item" href="https://www.linkedin.com/in/stgogaetefernandez/" target="_blank" rel="noopener">STGO
-        GAETE FDEZ<span class="tag">LINKEDIN</span></a>
+      <!-- <div class="ego">EGOCRACIA</div> -->
+      <button class="proyecto ego" onclick="abrirProyecto('egocracia')">
+        <img
+          class="foto"
+          src="img/ego.jpg"
+          alt="urna de votación rodeada de campaña publicitaria"
+        />
+        <img class="animacion" src="img/ego/ego-animado.webp" alt="" />
+        <span>EGOCRACIA</span>
+      </button>
 
-      <div class="sep"></div>
-      <a class="link-item" href="https://youtube.com/@clifford1one" target="_blank" rel="noopener">CLIFFORD1ONE<span
-          class="tag">YOUTUBE</span></a>
-      <a class="link-item" href="https://instagram.com/clifford1one" target="_blank" rel="noopener">CLIFFORD1ONE<span
-          class="tag">INSTAGRAM</span></a>
-      <div class="sep"></div>
-      <a class="link-item" href="https://editor.p5js.org/clifford1one/sketches" target="_blank"
-        rel="noopener">CLIFFORD1ONE<span class="tag">P5.JS</span></a>
-      <a class="link-item" href="https://www.crealitycloud.com/user-profile/2422989860/models" target="_blank"
-        rel="noopener">2422989860<span class="tag">CREALITY</span></a>
-    </div>
+      <!-- <div class="vg">Voluntad Guiada</div> -->
+      <button class="proyecto vg" onclick="abrirProyecto('voluntad')">
+        <img
+          class="foto"
+          src="img/vg.jpg"
+          alt="pantalla muestra a grupos de amistades zorro, pingüino, y salamandra"
+        />
+        <!-- reemplaza a la foto al pasar el mouse (ver .animacion en style.css) -->
+        <img class="animacion" src="img/vg/zorro-enojado.webp" alt="" />
+        <span>Voluntad Guiada</span>
+      </button>
 
-    <!-- SLOT -->
-    <div class="slot-col">
-      <div class="slot-inner">
-        <div class="slot-label">★ CLIFFORD SLOTS ★</div>
+      <!-- <div class="fps">fps555</div> -->
+      <button class="proyecto fps" onclick="abrirProyecto('fps')">
+        <img
+          src="img\fps\fps-cara-sonriendo-1.jpeg"
+          alt="dispositivo vestible de colocación de lentes de sol"
+        />
+        <span>fps555</span>
+      </button>
 
-        <div class="machine">
-          <div class="mc tl"></div>
-          <div class="mc tr"></div>
-          <div class="mc bl"></div>
-          <div class="mc br"></div>
+      <!-- <div class="rainy">rainyDays</div> -->
+      <button class="proyecto rainy" onclick="abrirProyecto('rainy')">
+        <img
+          class="foto"
+          src="img/rainy.png"
+          alt="ilustración pixel art de un gato, una paloma, un perro y un conejo"
+        />
+        <img class="animacion" src="img/rainy/rainy-animado.webp" alt="" />
+        <span>rainyDays</span>
+      </button>
 
-          <div class="reels-wrap">
-            <div class="reel">
-              <div class="reel-strip" id="s0"></div>
-            </div>
-            <div class="reel">
-              <div class="reel-strip" id="s1"></div>
-            </div>
-            <div class="reel">
-              <div class="reel-strip" id="s2"></div>
-            </div>
-          </div>
+      <!-- <div class="fmp">feelMyParanoia</div> -->
+      <button class="proyecto fmp" onclick="abrirProyecto('paranoia')">
+        <img
+          class="foto"
+          src="img/fmp.jpg"
+          alt="robot compuesto de engranajes que te mira fijamente"
+        />
+        <img class="animacion" src="img/paranoia/robot-animado.webp" alt="" />
+        <span>feelMyParanoia</span>
+      </button>
 
-          <div class="info-row">
-            <span>CRED <span class="iv" id="cred">99</span></span>
-            <span>WIN <span class="iv" id="winv">0</span></span>
-          </div>
-          <div class="sst" id="st">PRESIONA "GIRAR"</div>
+      <!-- biografia -->
+      <section class="bio">
+        <h2>Santiago Gaete Fernández</h2>
+        <p>
+          Hago experiencias interactivas, máquinas y software. También enseño
+          código.
+        </p>
+      </section>
+      <!-- contacto -->
+      <section class="contacto">
+        <h2>hablemos</h2>
+        <a class="correo" href="mailto:santiago.gaete@mail.udp.cl">santiago.gaete@mail.udp.cl</a>
+
+        <div class="redes">
+          <a href="https://www.linkedin.com/in/stgogaetefernandez/" target="_blank">LinkedIn ↗</a>
+          <a href="https://github.com/santiagoclifford" target="_blank">GitHub ↗</a>
+          <a href="https://editor.p5js.org/clifford1one/sketches" target="_blank">p5.js ↗</a>
+          <a href="https://www.instagram.com/clifford1one" target="_blank">Instagram ↗</a>
+          <a href="https://www.youtube.com/@clifford1one" target="_blank">YouTube ↗</a>
+        </div>
+      </section>
+    </main>
+
+    <!-- PROYECTOS -->
+    <dialog id="egocracia">
+      <!-- un dialog es una etiqueta controlada por javascript que permite mostrar contenido emergente de manera sencilla -->
+      <div class="datos">
+        <h2>EGOCRACIA</h2>
+        <p>
+          Experiencia interactiva que busca evidenciar cómo el diseño de
+          interfaz puede influenciar en la toma de decisiones del usuario.
+        </p>
+        <dl>
+          <dt>Dónde</dt>
+          <dd>FaAAD UDP, 2024</dd>
+          <dt>Equipo</dt>
+          <dd>
+            <a href="https://github.com/T1ar3" target="_blank">Tiare Bustos</a>,
+            <a href="https://github.com/emiguerra" target="_blank">Emilia Guerra</a>,
+            Santiago Gaete
+          </dd>
+          <dt>Rol</dt>
+          <dd>Diseño de interacción, diseño de interfaces, desarrollo software</dd>
+          <dt>Herramientas utilizadas</dt>
+          <dd>Processing 5, Adobe Illustrator</dd>
+        </dl>
+        <ul class="links">
+          <li><a href="https://github.com/disenoUDP/dis8637-2024-2/tree/main/examen/grupo-02" target="_blank">Documentación</a></li>
+        </ul>
+      </div>
+
+      <div class="fotos">
+        <!-- lo que está más abajo en el código queda encima -->
+        <div class="collage" style="aspect-ratio: 1312 / 1674; width: 126%; margin-left: -8%">
+          <img
+            src="img/ego/cabina.webp"
+            alt="Interior de la cabina, lleno de afiches de campaña"
+            style="left: 4.4%; top: 0%; width: 81.6%"
+          />
+          <img
+            src="img/ego/exterior.webp"
+            alt="Cabina de votación vista desde afuera, con las propuestas en la pared"
+            style="left: 4.4%; top: 26.61%; width: 81.6%"
+          />
+          <img
+            src="img/ego/mano.webp"
+            alt="Mano sosteniendo el mando rojo"
+            style="left: 0%; top: 11.92%; width: 46.9%"
+          />
+          <img
+            src="img/ego/diagonal.webp"
+            alt="Cabina vista en diagonal, con afiches rayados por el público"
+            style="left: 44%; top: 13.55%; width: 47%"
+          />
+          <!-- la interfaz funcionando, calzada en la pantalla de esta foto -->
+          <img
+            src="img/ego/pantalla-diagonal.webp"
+            alt=""
+            loading="lazy"
+            style="left: 67.54%; top: 30.11%; width: 12.88%"
+          />
+          <img
+            src="img/ego/frontal.webp"
+            alt="Cabina vista de frente, con pantalla y mando"
+            style="left: 4.7%; top: 69.78%; width: 49.5%"
+          />
+          <!-- lo mismo en la pantalla de esta otra -->
+          <img
+            src="img/ego/pantalla-frontal.webp"
+            alt=""
+            loading="lazy"
+            style="left: 21.47%; top: 85.04%; width: 11.31%"
+          />
+          <img
+            src="img/ego/apoyo.webp"
+            alt="Mano apoyada en el mando, sobre su soporte"
+            style="left: 54.8%; top: 65.1%; width: 34.1%"
+          />
+        </div>
+      </div>
+
+      <button
+        class="cerrar"
+        onclick="cerrarProyecto('egocracia')"
+        aria-label="Cerrar"
+      >×
+    </button>
+    </dialog>
+
+    <dialog id="voluntad">
+      <div class="datos">
+        <h2>Voluntad Guiada</h2>
+        <p>
+          Surge a partir de EGOCRACIA, adaptado para las infancias. Presenta una
+          interfaz de voto, con consecuencias reales y resultados en tiempo
+          real.
+        </p>
+        <dl>
+          <dt>Dónde</dt>
+          <dd>Museo Interactivo Mirador, Volcán 2025</dd>
+          <dt>Equipo</dt>
+          <dd>
+            <a href="https://github.com/emiguerra" target="_blank">Emilia Guerra</a>,
+            Santiago Gaete
+          </dd>
+          <dt>Rol</dt>
+          <dd>Diseño y desarrollo de la interacción, flujo de usuario y código</dd>
+          <dt>Herramientas utilizadas</dt>
+          <dd>p5.js, Visual Studio Code</dd>
+        </dl>
+        <ul class="links">
+          <li><a href="https://github.com/clifford1one/voluntadGuiada" target="_blank">Documentación</a></li>
+        </ul>
+      </div>
+
+      <div class="fotos">
+        <!-- lo que está más abajo en el código queda encima -->
+        <div class="collage" style="aspect-ratio: 100 / 78.26; width: 108%; margin-left: -3%">
+          <!-- fondo celeste -->
+          <div style="left: 0%; top: 0%; width: 100%; height: 100%; background: #5cc4e8"></div>
+
+          <!-- los otros dos resultados de la votación, detrás del kiosco -->
+          <img
+            src="img/vg/gana-humbu.webp"
+            alt="Resultado si gana Humbu: comparte un batido con Lizpi y Lizdi"
+            loading="lazy"
+            style="left: 2%; top: 0%; width: 21.5%"
+          />
+          <img
+            src="img/vg/gana-lizpi-lizdi.webp"
+            alt="Resultado si ganan Lizpi y Lizdi: todos juntos en una banca"
+            loading="lazy"
+            style="left: 62%; top: 0%; width: 38%"
+          />
+          <img
+            src="img/vg/pantalla.webp"
+            alt="Zorro jugando a la pelota con sus amistades"
+            style="left: 2%; top: 15.4%; width: 21.5%"
+          />
+          <img
+            src="img/vg/boton.webp"
+            alt="Mano apretando el botón del mesón"
+            style="left: 62%; top: 27.25%; width: 38%"
+          />
+          <img
+            src="img/vg/publico.webp"
+            alt="Público frente al kiosco en el museo"
+            style="left: 62%; top: 63.63%; width: 38%"
+          />
+          <img
+            src="img/vg/votacion.webp"
+            alt="Mano eligiendo una letra en la pantalla para votar"
+            style="left: 24%; top: 63.63%; width: 38%"
+          />
+
+          <img
+            src="img/vg/kiosco.webp"
+            alt="Kiosco naranja y verde con pantalla y mesón"
+            style="left: 16%; top: 0%; width: 58%"
+          />
+          <!-- la experiencia funcionando, calzada en la pantalla del kiosco -->
+          <img
+            src="img/vg/pantalla-loop.webp"
+            alt=""
+            loading="lazy"
+            style="left: 28.6%; top: 8%; width: 32.65%"
+          />
+
+          <img
+            src="img/vg/personajes.webp"
+            alt="Zorro, pingüino y salamandras"
+            style="scale: -1.4 1.4; left: 3.5%; top: 40%; width: 19.5%"
+          />
+          <img
+            src="img/vg/lagartijas.webp"
+            alt="Lizpi y Lizdi"
+            style="left: 56%; top: 84%; width: 13%"
+          />
+
+        </div>
+      </div>
+
+      <button
+        class="cerrar"
+        onclick="cerrarProyecto('voluntad')"
+        aria-label="Cerrar"
+      >
+        ×
+      </button>
+    </dialog>
+
+    <dialog id="fps">
+      <div class="datos">
+        <h2>fps555</h2>
+        <p>
+          Dispositivo wearable que permite ponerse y sacarse los lentes de sol
+          con un interruptor de 3 estados y un motorreductor.
+        </p>
+        <dl>
+          <dt>Equipo</dt>
+          <dd>
+            <a href="https://github.com/sebatoongold" target="_blank">Sebastián Sáez</a>,
+            <a href="https://github.com/Anaisbmg" target="_blank">Anaís Marschhausen</a>,
+            Santiago Gaete
+          </dd>
+          <dt>Rol</dt>
+          <dd>Diseño de la PCB, modelado e impresión 3D y ergonomía</dd>
+          <dt>Herramientas utilizadas</dt>
+          <dd>KiCad, Tinkercad, Rhinoceros, Creality Slicer</dd>
+        </dl>
+        <ul class="links">
+          <li><a href="https://github.com/disenoUDP/dis8644-2025-1-proyectos/tree/main/00-examen/grupo-06" target="_blank">Documentación</a></li>
+          <li><a href="https://github.com/disenoUDP/dis8644-2025-1-proyectos/blob/main/00-examen/grupo-06/README.md#bom-bill-of-materials" target="_blank">BOM</a></li>
+        </ul>
+      </div>
+
+      <div class="fotos">
+        <!-- lo que está más abajo en el código queda encima -->
+        <div
+          class="collage"
+          style="aspect-ratio: 454 / 708; width: 115%; margin-left: -3%"
+        >
+          <img
+            src="img/fps/fps-proto.jpg"
+            alt="Circuito de prueba en protoboard"
+            style="left: 0%; top: -4%; width: 91.2%"
+          />
+          <img
+            src="img/fps/fps-pcb.jpg"
+            alt="Placa roja con sus componentes"
+            style="left: 0%; top: 59.6%; width: 91.2%"
+          />
+          <!-- el fondo rojo de la persona con el celular -->
+          <div
+            style="
+              left: 28.9%;
+              top: 33.8%;
+              width: 62.3%;
+              height: 25.9%;
+              background: #b90012;
+            "
+          ></div>
+          <img
+            src="img/fps/celular.webp"
+            alt="Persona sacándose una foto con los lentes puestos"
+            style="left: 29.2%; top: 38.9%; width: 60%"
+          />
+          <img
+            src="img/fps/tira.webp"
+            alt="Tres fotos de una persona haciendo caras con los lentes puestos"
+            style="rotate: -2deg; left: 2%; top: 17.6%; width: 28.9%"
+          />
+          <img
+            src="img/fps/lentes.webp"
+            alt="Lentes de sol montados en un arnés con motor"
+            style="left: 57%; top: 20%; width: 34%"
+          />
         </div>
 
-        <button class="spin-btn" id="sb" onclick="doSpin()">▶ GIRAR ◀</button>
-        <!-- <div class="slot-label" style="color: #2a2a3a; font-size: 5px">
-            1 DE CADA 20 GANA
-          </div> -->
+        <!-- el esquemático, debajo del collage. Al hacer clic se abre en grande.
+             El margin-top negativo lo sube hasta tocar la foto de la placa -->
+        <a href="img/fps/esquematico.png" target="_blank">
+          <img
+            src="img/fps/esquematico.png"
+            alt="Esquemático del circuito, con un 555 y un L293D que mueven el motorreductor"
+            loading="lazy"
+            style="width: 100%; max-height: none; margin-top: -4.6%"
+          />
+        </a>
       </div>
-    </div>
-  </div>
 
-  <div class="bottombar">
-    <div class="bottombar-label">★ ÁLBUMES FAV ★</div>
-    <div class="marquee-track">
-      <div class="marquee-content" id="mq"></div>
-    </div>
-  </div>
-</body>
+      <button
+        class="cerrar"
+        onclick="cerrarProyecto('fps')"
+        aria-label="Cerrar"
+      >
+        ×
+      </button>
+    </dialog>
 
+    <dialog id="rainy">
+      <div class="datos">
+        <h2>rainyDays</h2>
+        <p>
+          Acompañante de estudio programado en p5.js, con música, sonidos de
+          lluvia y estímulos leves que ayudan a mantener la concentración.
+        </p>
+        <dl>
+          <dt>Equipo</dt>
+          <dd>Proyecto individual</dd>
+          <dt>Herramientas utilizadas</dt>
+          <dd>p5.js, Aseprite </dd>
+        </dl>
+        <ul class="links">
+          <li><a href="https://github.com/clifford1one/rainyDays" target="_blank">Documentación</a></li>
+
+          <li><a href="https://editor.p5js.org/clifford1one/full/HkDAqxIUR" target="_blank">Abrir en p5.js</a></li>
+        </ul>
+      </div>
+
+      <div class="fotos llena">
+        <!-- un iframe muestra otra página dentro de esta. script.js le dice cuál -->
+        <iframe id="marco-rainy" title="rainyDays interactivo"></iframe>
+
+        <!-- pedazos del código (de rainyDays/sketch.js) y lo que hace cada uno.
+             El texto dentro de <pre> va pegado a la izquierda porque respeta los espacios -->
+        <div class="franja" style="background: #bbbdf6">
+          <div>
+            <h3>Cada 4 cuadros nace una gota</h3>
+            <pre><code>function hacerLluvia(canil) {
+  if (frameCount % 4 == 0) {
+    gotas.push({
+      x: random(canil * 160, (canil + 1) * 160),
+      y: 0,
+      canil: canil,
+    });
+  }
+}</code></pre>
+          </div>
+          <img src="img/rainy/lluvia-paloma.webp" alt="Paloma triste bajo la lluvia" loading="lazy" />
+        </div>
+
+        <div class="franja" style="background: #9893da">
+          <div>
+            <h3>Las gotas caen y desaparecen</h3>
+            <pre><code>for (let i = 0; i &lt; gotas.length; i++) {
+  fill(90, 90, 250);
+  ellipse(gotas[i].x, gotas[i].y, 3, 10);
+  gotas[i].y += 5;
+  // cuando las gotas salen del canvas, se eliminan
+  if (gotas[i].y > height) {
+    gotas.splice(i, 1);
+    i--;
+  }
+}</code></pre>
+          </div>
+          <img src="img/rainy/lluvia-conejo.webp" alt="Conejo triste bajo la lluvia" loading="lazy" />
+        </div>
+
+        <div class="franja perros" style="background: #5b5c9e; color: white">
+          <div>
+            <h3>Cada personaje tiene tres estados</h3>
+            <pre><code>if (parawa[i]) {
+  // Versión con paraguas
+  image(washintonParawa, x - 6.5, height / 2 - 64.5, 98.2, 124.5);
+} else if (lloviendo[i]) {
+  // Versión triste, cuando llueve sin paraguas
+  image(washintonSad, x, height / 2 - 30, 85, 90);
+} else {
+  // Versión neutral/feliz
+  image(washinton, x, height / 2 - 30, 85, 90);
+}</code></pre>
+          </div>
+          <div class="estados">
+            <img src="rainyDays/assets/images/cuteDog-parawa.png" alt="Perro con paraguas" />
+            <img src="rainyDays/assets/images/cuteDog-sad.png" alt="Perro triste" />
+            <img src="rainyDays/assets/images/cuteDog-pixel.png" alt="Perro feliz" />
+          </div>
+        </div>
+
+        <div class="franja" style="background: #4f5b86; color: white">
+          <div>
+            <h3>Más lluvia, más fuerte suena</h3>
+            <p>
+              Cada personaje bajo la lluvia sube un 25% el volumen. Si llueve
+              sobre los cuatro, suena al máximo.
+            </p>
+            <pre><code>let seccionesLluvia = 0;
+for (let i = 0; i &lt; 4; i++) {
+  if (lloviendo[i]) seccionesLluvia++;
+}
+
+// esta parte fue hecha con ayuda de deepseek
+// lerp sirve para que la variación de volumen sea paulatina
+if (seccionesLluvia > 0) {
+  volumenLluvia = lerp(volumenLluvia, seccionesLluvia * 0.25, 0.1);
+} else {
+  volumenLluvia = lerp(volumenLluvia, 0, 0.1);
+}
+xubasco.setVolume(volumenLluvia);</code></pre>
+          </div>
+          <div class="lluvia">
+            <img src="img/rainy/lluvia-sola.webp" alt="" loading="lazy" />
+            <img class="gato" src="rainyDays/assets/images/cuteCat-sad.png" alt="Gato triste bajo la lluvia" />
+          </div>
+        </div>
+      </div>
+
+      <button
+        class="cerrar"
+        onclick="cerrarProyecto('rainy')"
+        aria-label="Cerrar"
+      >
+        ×
+      </button>
+    </dialog>
+
+    <dialog id="paranoia">
+      <div class="datos">
+        <h2>feelMyParanoia</h2>
+        <p>
+          Mientras explora el entorno pestañea y se mueve en bucle, pero al
+          detectar a alguien cerca se detiene y queda mirando fijamente.
+        </p>
+        <dl>
+          <dt>Dónde</dt>
+          <dd>FaAAD UDP, 2025</dd>
+          <dt>Equipo</dt>
+          <dd>
+            <a href="https://github.com/felix-rg416" target="_blank">Félix Rodríguez</a>,
+            Santiago Gaete
+          </dd>
+          <dt>Rol</dt>
+          <dd>Modelado 3D, diseño y fabricación sistema de engranajes, diseño del circuito electrónico</dd>
+          <dt>Herramientas utilizadas</dt>
+          <dd>Rhinoceros, Fusion 360, Creality Slicer, Arduino IDE</dd>
+        </dl>
+        <ul class="links">
+          <li><a href="https://github.com/disenoUDP/dis8645-2025-2-procesos/tree/main/00-proyecto-02/grupo-06" target="_blank">Documentación</a></li>
+        </ul>
+      </div>
+
+      <div class="fotos">
+        <!-- lo que está más abajo en el código queda encima -->
+        <div class="collage" style="aspect-ratio: 1000 / 2506; width: 108%; margin-left: -3%">
+          <!-- la mitad de abajo: fotos rectas, una al lado de la otra -->
+          <img
+            src="img/paranoia/mesa.webp"
+            alt="Mesa llena de piezas rojas mientras se arma el robot"
+            loading="lazy"
+            style="scale:1.3; left: 7%; top: 47%; width: 94%"
+          />
+                    <img
+            src="img/paranoia/armado.webp"
+            alt="Manos conectando un servomotor a la base del robot"
+            loading="lazy"
+            style="scale:1.3; left: 38%; top: 68.83%; width: 58%"
+          />
+          <img
+            src="img/paranoia/prueba-engranajes.webp"
+            alt="Una mano mueve la cremallera y el sensor gira"
+            loading="lazy"
+            style="left: 2%; top: 66%; width: 36%"
+          />
+
+          <img
+            src="img/paranoia/lineas.webp"
+            alt="Dibujo de líneas de los sensores conectados por una cremallera"
+            loading="lazy"
+            style="left: 38%; top: 86.19%; width: 58%"
+          />
+          <img
+            src="img/paranoia/croquis-ojos.webp"
+            alt="Primer boceto de los ojos, hecho a mano"
+            loading="lazy"
+            style="left: 2%; top: 92.78%; width: 36%"
+          />
+
+          <!-- la mitad de arriba -->
+          <img
+            src="img/paranoia/escritorio.webp"
+            alt="Escritorio lleno de piezas y herramientas"
+            style="left: -7%; top: -9%; width: 92%; rotate: -2deg"
+          />
+          <img
+            src="img/paranoia/robot-animado.webp"
+            alt="El robot mueve los ojos y mira a la cámara"
+            style="left: 60%; top: 1.5%; width: 36%; rotate: 4deg"
+          />
+          <img
+            src="img/paranoia/piezas.webp"
+            alt="Piezas del robot desarmado sobre la mesa de trabajo"
+            style="scale: 1.5; left: -6%; top: 22%; width: 50%; rotate: -4deg"
+          />
+          <img
+            src="img/paranoia/03-render.jpg"
+            alt="Render blanco del mecanismo"
+            style="left: 43%; top: 20%; width: 52%; rotate: 3deg"
+          />
+          <img
+            src="img/paranoia/robot.webp"
+            alt="Robot rojo de engranajes con dos ojos"
+            style="left: 4%; top: 2.99%; width: 60%; rotate: -3deg"
+          />
+          <img
+            src="img/paranoia/02-engranajes.jpg"
+            alt="Mano acomodando engranajes impresos en 3D"
+            style="left: -6%; top: 36.41%; width: 52%; rotate: 3deg"
+          />
+          <img
+            src="img/paranoia/04-prueba.webp"
+            alt="Prototipo rojo del mecanismo en movimiento"
+            style="left: 66%; top: 32.92%; width: 34%; rotate: -4deg"
+          />
+          <img
+            src="img/paranoia/engranajes.webp"
+            alt="Dos engranajes rojos y un servomotor azul"
+            style=" scale:1.4; left: 6%; top: 86%; width: 34%; rotate: 8deg"
+          />
+          <img
+            src="img/paranoia/cremallera.webp"
+            alt="Engranajes con una cremallera"
+            style="left: 0%; top: 28.93%; width: 24%; rotate: -10deg"
+          />
+          <img
+            src="img/paranoia/slicer.webp"
+            alt="Engranajes y cremalleras listos para imprimir en 3D"
+            loading="lazy"
+            style="scale:1.1; left: 38%; top: 34%; width: 36%; rotate: 6deg"
+          />
+        </div>
+      </div>
+
+      <button
+        class="cerrar"
+        onclick="cerrarProyecto('paranoia')"
+        aria-label="Cerrar"
+      >
+        ×
+      </button>
+    </dialog>
+
+    <!-- [SCRIPTS] -->
+  </body>
 </html>
