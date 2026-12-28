@@ -150,21 +150,27 @@ header {
   object-position: center  42%;
   /* padding: 10px; */
   scale: 1.6; /* 1 = normal, 1.3 = 30% más grande */
-  transform-origin: 65% bottom; /* crece hacia arriba y no tapa el nombre */
+  transform-origin: 65% bottom; 
 }
 
-/* DESTACADO: el marco rojo es el fondo del botón, que se asoma por el padding */
-/* .grilla > .fmp {
-  background: var(--rojo);
-  color: white;
-  padding: 6px;
-}  */
+.ego img {
+  object-fit: cover;
+
+  object-position: center 25%;
+  scale: 1.1;
+  /* transform-origin: 75% bottom;  */
+
+}
 
 /* MENÚ */
 header {
   display: flex;
   align-items: center;
   padding: 0 20px;
+}
+
+header h1 {
+  font-size: 20px;
 }
 
 header img {
@@ -201,7 +207,7 @@ h2 {
   padding: 16px 18px;
 }
 
-.bio h1 {
+.bio h2 {
   font-size: 24px;
 }
 
@@ -227,6 +233,21 @@ h2 {
 
 .contacto a:hover {
   color: var(--rojo);
+}
+
+/* el correo destaca porque es el link principal */
+.contacto .correo {
+  font-size: 17px;
+  text-decoration: underline;
+  text-underline-offset: 4px; /* separa la línea del texto */
+}
+
+/* las redes van una al lado de la otra */
+.redes {
+  display: flex;
+  flex-wrap: wrap; /* si no caben, bajan a otra línea */
+  gap: 5px 15px;
+  font-size: 12px;
 }
 
 /* FICHAS: cada una ocupa toda la pantalla */
@@ -300,6 +321,16 @@ dialog[open] {
   border: 0; /* quita el borde que trae el navegador */
 }
 
+/* rainyDays: el iframe ocupa toda la parte derecha */
+.llena {
+  padding: 0;
+}
+
+.llena iframe {
+  max-width: none;
+  height: 100vh;
+}
+
 .fotos figcaption {
   max-width: 560px;
   margin-top: 10px;
@@ -323,9 +354,9 @@ dialog[open] {
 /* la experiencia, calzada en la pantalla negra del kiosco */
 .collage iframe {
   position: absolute;
-  left: 20%;
-  top: 14.6%;
-  width: 60.7%;
+  left: 22.2%;
+  top: 11.3%;
+  width: 56.3%;
   max-width: none;
 }
 

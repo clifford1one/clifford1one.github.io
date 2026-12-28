@@ -2,9 +2,46 @@ html, body {
   margin: 0;
   padding: 0;
 }
-/* !important porque p5 escribe el tamaño directo en el canvas */
+
+/* el dibujo arriba y los botones abajo, en el espacio que sobra */
+body {
+  height: 100vh;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  background: #e5e0d8;
+}
+
+/* ocupa todo el ancho, pero deja al menos 80px para los botones.
+   !important porque p5 escribe el tamaño directo en el canvas */
 canvas {
   display: block;
-  width: 100% !important;
+  margin: 0 auto;
+  width: min(100vw, (100vh - 80px) * 16 / 9) !important;
   height: auto !important;
+}
+
+.controles {
+  visibility: hidden; /* los botones aparecen con el primer click */
+  flex: 1; /* usa el alto que sobra */
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+}
+
+.controles button {
+  min-width: 170px; /* así no cambia de ancho al cambiar el texto */
+  min-height: 44px;
+  font: 500 16px Barlow, sans-serif;
+  color: #171412;
+  background: #f2f0ec;
+  border: 2px solid #171412;
+  border-radius: 99px;
+  cursor: pointer;
+}
+
+.controles button:hover {
+  color: #f2f0ec;
+  background: #171412;
 }

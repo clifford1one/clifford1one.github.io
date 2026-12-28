@@ -23,7 +23,12 @@
   <body>
     <main class="grilla">
       <!-- contenido principal de la pagina -->
-      <header>menú</header>
+      <header>
+        <h1>santiagoClifford</h1>
+        <nav>
+          <a href="cv-santiago-gaete.pdf" target="_blank">Descargar CV ↓</a>
+        </nav>
+      </header>
 
       <!-- ENTRADA: parte a pantalla completa por la clase "completa" -->
       <section class="entrada completa" id="entrada">
@@ -91,18 +96,25 @@
 
       <!-- biografia -->
       <section class="bio">
-        <h1>Santiago Gaete Fernández</h1>
+        <h2>Santiago Gaete Fernández</h2>
         <p>
-          Diseñador y desarrollador UX. Hago experiencias interactivas, máquinas
-          y software. También enseño código.
+          Hago experiencias interactivas, máquinas y software. También enseño
+          código.
         </p>
       </section>
       <!-- contacto -->
       <section class="contacto">
         <h2>hablemos</h2>
-        <a href="mailto:santiago.gaete@mail.udp.cl">santiago.gaete@mail.udp.cl</a>
-        <a href="https://www.instagram.com/clifford1one" target="_blank">@clifford1one</a>
-        <a href="https://www.linkedin.com/in/stgogaetefernandez/" target="_blank">LinkedIn</a>
+        <a class="correo" href="mailto:santiago.gaete@mail.udp.cl">santiago.gaete@mail.udp.cl</a>
+
+        <div class="redes">
+          <a href="https://www.linkedin.com/in/stgogaetefernandez/" target="_blank">LinkedIn ↗</a>
+          <a href="https://github.com/santiagoclifford" target="_blank">GitHub ↗</a>
+          <a href="https://editor.p5js.org/clifford1one/sketches" target="_blank">p5.js ↗</a>
+          <a href="https://www.instagram.com/clifford1one" target="_blank">Instagram ↗</a>
+          <a href="https://www.youtube.com/@clifford1one
+          " target="_blank">YouTube ↗</a>
+        </div>
       </section>
     </main>
 
@@ -110,7 +122,7 @@
     <dialog id="egocracia">
       <!-- un dialog es una etiqueta controlada por javascript que permite mostrar contenido emergente de manera sencilla -->
       <div class="datos">
-        <h2>Egocracia</h2>
+        <h2>EGOCRACIA</h2>
         <p>
           Experiencia interactiva que busca evidenciar cómo el diseño de
           interfaz puede influenciar en la toma de decisiones del usuario.
@@ -174,7 +186,7 @@
       <div class="datos">
         <h2>Voluntad Guiada</h2>
         <p>
-          Surge a partir de Egocracia, adaptado para las infancias. Presenta una
+          Surge a partir de EGOCRACIA, adaptado para las infancias. Presenta una
           interfaz de voto, con consecuencias reales y resultados en tiempo
           real.
         </p>
@@ -193,20 +205,33 @@
 
       <div class="fotos">
         <!-- lo que está más abajo en el código queda encima -->
-        <div class="collage">
+        <div class="collage" style="aspect-ratio: 100 / 86; max-width: 1160px; margin: 0 auto">
+          <!-- fondo celeste -->
+          <div style="left: 7%; top: 0%; width: 56%; height: 58%; background: #5cc4e8"></div>
+
           <img
             src="img/vg/pantalla.webp"
             alt="Zorro jugando a la pelota con sus amistades"
-            style="left: 54%; top: -3%; width: 52%; rotate: 5deg"
+            style="left: 62%; top: 4.6%; width: 38%"
           />
           <img
             src="img/vg/boton.webp"
             alt="Mano apretando el botón del mesón"
-            style="left: 56%; top: 58%; width: 50%; rotate: -4deg"
+            style="left: 62%; top: 29.4%; width: 38%"
+          />
+          <img
+            src="img/vg/publico.webp"
+            alt="Público frente al kiosco en el museo"
+            style="left: 62%; top: 62.5%; width: 38%"
+          />
+          <img
+            src="img/vg/votacion.webp"
+            alt="Mano eligiendo una letra en la pantalla para votar"
+            style="left: 24%; top: 62.5%; width: 38%"
           />
 
-          <!-- el kiosco y la experiencia van juntos, así se mueven y giran a la vez -->
-          <div style="left: 0%; top: 2%; width: 88%; rotate: -2deg">
+          <!-- el kiosco y la experiencia van juntos, así se mueven a la vez -->
+          <div style="left: 12%; top: 4.6%; width: 58%">
             <img
               src="img/vg/kiosco.webp"
               alt="Kiosco naranja y verde con pantalla y mesón"
@@ -221,9 +246,19 @@
           <img
             src="img/vg/personajes.webp"
             alt="Zorro, pingüino y salamandras"
-            style="left: -10%; top: 58%; width: 21%; rotate: -6deg"
+            style="left: 0%; top: 47%; width: 19.5%"
           />
-          <p style="left: 70%; top: 92%; width: 34%; rotate: 2deg">
+          <img
+            src="img/vg/lagartijas.webp"
+            alt="Lizpi y Lizdi"
+            style="left: 56%; top: 83%; width: 13%"
+          />
+          <img
+            src="img/vg/pinguino.webp"
+            alt="Humbu"
+            style="left: 92%; top: 78%; width: 11%"
+          />
+          <p style="left: 0%; top: 95.5%; width: 46%; max-width: max-content">
             Haz clic en la pantalla para empezar, o
             <a href="voluntad/index.html" target="_blank">ábrela en grande</a>.
           </p>
@@ -263,40 +298,45 @@
 
       <div class="fotos">
         <!-- lo que está más abajo en el código queda encima -->
-        <div class="collage">
-          <img
-            src="img/fps/fps-pcb.jpg"
-            alt="Placa roja con sus componentes"
-            style="left: -5%; top: 0%; width: 70%; rotate: -3deg"
-          />
+        <div
+          class="collage"
+          style="aspect-ratio: 454 / 708; max-width: 640px; margin: 0 auto"
+        >
           <img
             src="img/fps/fps-proto.jpg"
             alt="Circuito de prueba en protoboard"
-            style="left: 42%; top: 60%; width: 58%; rotate: 3deg"
+            style="left: 0%; top: 0%; width: 91.2%"
           />
           <img
-            src="img/fps/cara-3.webp"
-            alt="Persona de lado usando los lentes con motor"
-            style="left: 58%; top: 0%; width: 46%; rotate: 4deg"
+            src="img/fps/fps-pcb.jpg"
+            alt="Placa roja con sus componentes"
+            style="left: 3.7%; top: 63.6%; width: 87.5%"
+          />
+          <!-- el fondo rojo de la persona con el celular -->
+          <div
+            style="
+              left: 28.9%;
+              top: 38%;
+              width: 62.3%;
+              height: 24.6%;
+              background: #b90012;
+            "
+          ></div>
+          <img
+            src="img/fps/celular.webp"
+            alt="Persona sacándose una foto con los lentes puestos"
+            style="left: 29.2%; top: 42.3%; width: 60%"
           />
           <img
-            src="img/fps/cara-2.webp"
-            alt="La misma persona haciendo una mueca"
-            style="left: -8%; top: 39%; width: 42%; rotate: -5deg"
+            src="img/fps/tira.webp"
+            alt="Tres fotos de una persona haciendo caras con los lentes puestos"
+            style="left: 0%; top: 21.6%; width: 28.9%"
           />
           <img
-            src="img/fps/cara-1.webp"
-            alt="Persona sonriendo con los lentes puestos"
-            style="left: 22%; top: 24%; width: 48%; rotate: 2deg"
-          />
-          <img
-            src="img/fps.webp"
+            src="img/fps/lentes.webp"
             alt="Lentes de sol montados en un arnés con motor"
-            style="left: 64%; top: 31%; width: 36%; rotate: 8deg"
+            style="left: 63.4%; top: 24%; width: 36.6%"
           />
-          <p style="left: 60%; top: 90%; width: 42%; rotate: -2deg">
-            El servomotor no funcionó con ninguno de los circuitos que probamos. Cambiamos a un motor común y un chip 555.
-          </p>
         </div>
       </div>
 
@@ -327,20 +367,9 @@
         >
       </div>
 
-      <div class="fotos">
-        <figure>
-          <!-- un iframe muestra otra página dentro de esta. script.js le dice cuál -->
-          <iframe
-            id="marco-rainy"
-            title="rainyDays interactivo"
-            width="640"
-            height="360"
-          ></iframe>
-          <!-- <figcaption>
-            Haz clic en el dibujo y usa el teclado: 1, 2, 3 y 4 hacen llover; Q,
-            W, E y R abren los paraguas.
-          </figcaption> -->
-        </figure>
+      <div class="fotos llena">
+        <!-- un iframe muestra otra página dentro de esta. script.js le dice cuál -->
+        <iframe id="marco-rainy" title="rainyDays interactivo"></iframe>
       </div>
 
       <button

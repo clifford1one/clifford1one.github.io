@@ -3,6 +3,7 @@ let colors = [];
 let parawa = [false, false, false, false];
 let lloviendo = [false, false, false, false];
 let gotas = [];
+let comenzado = false; // pasa a true con el primer click
 //https://p5js.org/reference/p5/Array/
 
 function setup() {
@@ -18,8 +19,7 @@ function setup() {
   soundFormats("mp3");
   volumenLluvia = 0;
 
-  // Iniciar la canción
-  weveGot.loop();
+  // Volumen de la canción (empieza con el primer click, en mousePressed)
   weveGot.setVolume(0.5);
 
   // Configurar sonido de lluvia
@@ -108,6 +108,34 @@ function draw() {
     volumenLluvia = lerp(volumenLluvia, 0, 0.1);
   }
   xubasco.setVolume(volumenLluvia);
+
+  // va al final para que quede encima de todo
+  if (!comenzado) {
+    dibujarInicio();
+  }
+}
+
+// capa blanca con el texto de inicio
+function dibujarInicio() {
+  push();
+  fill(255, 128); // blanco al 50% (la opacidad va de 0 a 255)
+  rect(0, 0, width, height);
+
+  fill(0);
+  textFont("Barlow");
+  textSize(28);
+  textAlign(CENTER, CENTER);
+  text("haga click para comenzar", width / 2, height / 2);
+  pop();
+}
+
+// con el primer click desaparece la capa blanca y empieza la canción
+function mousePressed() {
+  if (!comenzado) {
+    comenzado = true;
+    weveGot.loop();
+    document.querySelector(".controles").style.visibility = "visible";
+  }
 }
 
 //define cada cuanto se crean las gotas, y la sección definida para cada una
