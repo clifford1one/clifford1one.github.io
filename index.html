@@ -5,58 +5,451 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>clifford1one</title>
     <link rel="icon" href="/favicon/logo-500px.ico" type="image/x-icon" />
+
+    <!-- fuentes: Space Grotesk para los títulos, las otras para probar en el texto -->
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link
-      href="https://fonts.googleapis.com/css2?family=Heebo:wght@400;500&family=Space+Grotesk:wght@500;700&display=swap"
+      href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;700&family=Barlow:wght@400;500&family=Courier+Prime&family=Merriweather:wght@400;500&family=Poppins:wght@400;500&family=Source+Sans+3:wght@400;500&display=swap"
       rel="stylesheet"
     />
 
     <link rel="stylesheet" href="style.css" />
+    <link rel="stylesheet" href="entrada.css" />
     <script src="script.js" defer></script>
+    <script src="entrada.js" defer></script>
   </head>
 
   <body>
     <main class="grilla">
       <!-- contenido principal de la pagina -->
       <header>menú</header>
-      <section class="entrada">entrada</section>
+
+      <!-- ENTRADA: parte a pantalla completa por la clase "completa" -->
+      <section class="entrada completa" id="entrada">
+        <p class="cartel"><b>¡Cuidado!</b> La rosada es alérgica al pan</p>
+
+        <!-- las palomas y las migas las crea entrada.js -->
+
+        <!-- en el celular no hay cursor, así que el pan se ve aquí -->
+        <button class="pan"><img src="img/pan.png" alt="Tirar pan" /></button>
+      </section>
 
       <!-- PROYECTOS -->
 
       <!-- <div class="ego">EGOCRACIA</div> -->
       <button class="proyecto ego" onclick="abrirProyecto('egocracia')">
-        <img src="img/ego.jpg" alt="urna de votación rodeada de campaña publicitaria" />
+        <img
+          src="img/ego.jpg"
+          alt="urna de votación rodeada de campaña publicitaria"
+        />
         <span>EGOCRACIA</span>
       </button>
 
       <!-- <div class="vg">Voluntad Guiada</div> -->
       <button class="proyecto vg" onclick="abrirProyecto('voluntad')">
-        <img src="img/vg.jpg" alt="pantalla muestra a grupos de amistades zorro, pingüino, y salamandra" />
+        <img
+          class="foto"
+          src="img/vg.jpg"
+          alt="pantalla muestra a grupos de amistades zorro, pingüino, y salamandra"
+        />
+        <!-- reemplaza a la foto al pasar el mouse (ver .animacion en style.css) -->
+        <img class="animacion" src="img/vg/zorro-enojado.webp" alt="" />
         <span>Voluntad Guiada</span>
       </button>
 
       <!-- <div class="fps">fps555</div> -->
       <button class="proyecto fps" onclick="abrirProyecto('fps')">
-        <img src="img/fps.webp" alt="dispositivo vestible de colocación de lentes de sol" />
+        <img
+          src="img\fps\fps-cara-sonriendo-1.jpeg"
+          alt="dispositivo vestible de colocación de lentes de sol"
+        />
         <span>fps555</span>
       </button>
 
       <!-- <div class="rainy">rainyDays</div> -->
       <button class="proyecto rainy" onclick="abrirProyecto('rainy')">
-        <img src="img/rainy.png" alt="ilustración pixel art de un gato, una paloma, un perro y un conejo" />
+        <img
+          class="foto"
+          src="img/rainy.png"
+          alt="ilustración pixel art de un gato, una paloma, un perro y un conejo"
+        />
+        <img class="animacion" src="img/rainy/rainy-animado.webp" alt="" />
         <span>rainyDays</span>
       </button>
 
       <!-- <div class="fmp">feelMyParanoia</div> -->
       <button class="proyecto fmp" onclick="abrirProyecto('paranoia')">
-        <img src="img/fmp.jpg" alt="robot compuesto de engranajes que te mira fijamente" />
+        <img
+          class="foto"
+          src="img/fmp.jpg"
+          alt="robot compuesto de engranajes que te mira fijamente"
+        />
+        <img class="animacion" src="img/paranoia/robot-animado.webp" alt="" />
         <span>feelMyParanoia</span>
       </button>
 
-      <section class="bio">BIO</section>
-      <section class="contacto">CONTACTO</section>
+      <!-- biografia -->
+      <section class="bio">
+        <h1>Santiago Gaete Fernández</h1>
+        <p>
+          Diseñador y desarrollador UX. Hago experiencias interactivas, máquinas
+          y software. También enseño código.
+        </p>
+      </section>
+      <!-- contacto -->
+      <section class="contacto">
+        <h2>hablemos</h2>
+        <a href="mailto:santiago.gaete@mail.udp.cl">santiago.gaete@mail.udp.cl</a>
+        <a href="https://www.instagram.com/clifford1one" target="_blank">@clifford1one</a>
+        <a href="https://www.linkedin.com/in/stgogaetefernandez/" target="_blank">LinkedIn</a>
+      </section>
     </main>
 
-    <!-- FICHA -->
+    <!-- PROYECTOS -->
+    <dialog id="egocracia">
+      <!-- un dialog es una etiqueta controlada por javascript que permite mostrar contenido emergente de manera sencilla -->
+      <div class="datos">
+        <h2>Egocracia</h2>
+        <p>
+          Experiencia interactiva que busca evidenciar cómo el diseño de
+          interfaz puede influenciar en la toma de decisiones del usuario.
+        </p>
+        <dl>
+          <dt>Dónde</dt>
+          <dd>FAAAD UDP, 2024</dd>
+          <dt>Equipo</dt>
+          <dd>Tiare Bustos, Emilia Guerra, Santiago Gaete</dd>
+        </dl>
+        <a
+          href="https://github.com/disenoUDP/dis8637-2024-2/tree/main/examen/grupo-02"
+          target="_blank"
+          >Ver documentación</a
+        >
+      </div>
+
+      <div class="fotos">
+        <!-- lo que está más abajo en el código queda encima -->
+        <div class="collage">
+          <img
+            src="img/ego/cabina.webp"
+            alt="Cabina de votación llena de afiches de campaña"
+            style="left: -4%; top: 0%; width: 86%; rotate: -2deg"
+          />
+          <img
+            src="img/ego/candidatos.webp"
+            alt="Pantalla con los cuatro candidatos"
+            style="left: 56%; top: 6%; width: 48%; rotate: 4deg"
+          />
+          <img
+            src="img/ego/mano.webp"
+            alt="Mano sosteniendo el mando rojo"
+            style="left: 58%; top: 36%; width: 46%; rotate: 6deg"
+          />
+          <img
+            src="img/ego/mando.webp"
+            alt="Mano apoyada en el mando rojo"
+            style="left: -8%; top: 50%; width: 42%; rotate: -6deg"
+          />
+          <img
+            src="img/ego/ego-sala.jpg"
+            alt="Vista general del montaje"
+            style="left: 29%; top: 57%; width: 38%; rotate: 2deg"
+          />
+          <p style="left: 52%; top: 87%; width: 30%; rotate: -2deg">
+            Vista general del montaje.
+          </p>
+        </div>
+      </div>
+
+      <button
+        class="cerrar"
+        onclick="cerrarProyecto('egocracia')"
+        aria-label="Cerrar"
+      >×
+    </button>
+    </dialog>
+
+    <dialog id="voluntad">
+      <div class="datos">
+        <h2>Voluntad Guiada</h2>
+        <p>
+          Surge a partir de Egocracia, adaptado para las infancias. Presenta una
+          interfaz de voto, con consecuencias reales y resultados en tiempo
+          real.
+        </p>
+        <dl>
+          <dt>Dónde</dt>
+          <dd>Museo Interactivo Mirador, Volcán 2025</dd>
+          <dt>Mi parte</dt>
+          <dd>
+            Diseño y desarrollo de la interacción, flujo de usuario y código
+          </dd>
+        </dl>
+        <a href="https://github.com/clifford1one/voluntadGuiada" target="_blank"
+          >Ver documentación</a
+        >
+      </div>
+
+      <div class="fotos">
+        <!-- lo que está más abajo en el código queda encima -->
+        <div class="collage">
+          <img
+            src="img/vg/pantalla.webp"
+            alt="Zorro jugando a la pelota con sus amistades"
+            style="left: 54%; top: -3%; width: 52%; rotate: 5deg"
+          />
+          <img
+            src="img/vg/boton.webp"
+            alt="Mano apretando el botón del mesón"
+            style="left: 56%; top: 58%; width: 50%; rotate: -4deg"
+          />
+
+          <!-- el kiosco y la experiencia van juntos, así se mueven y giran a la vez -->
+          <div style="left: 0%; top: 2%; width: 88%; rotate: -2deg">
+            <img
+              src="img/vg/kiosco.webp"
+              alt="Kiosco naranja y verde con pantalla y mesón"
+              style="width: 100%"
+            />
+            <iframe
+              id="marco-voluntad"
+              title="Voluntad Guiada interactiva"
+            ></iframe>
+          </div>
+
+          <img
+            src="img/vg/personajes.webp"
+            alt="Zorro, pingüino y salamandras"
+            style="left: -10%; top: 58%; width: 21%; rotate: -6deg"
+          />
+          <p style="left: 70%; top: 92%; width: 34%; rotate: 2deg">
+            Haz clic en la pantalla para empezar, o
+            <a href="voluntad/index.html" target="_blank">ábrela en grande</a>.
+          </p>
+        </div>
+      </div>
+
+      <button
+        class="cerrar"
+        onclick="cerrarProyecto('voluntad')"
+        aria-label="Cerrar"
+      >
+        ×
+      </button>
+    </dialog>
+
+    <dialog id="fps">
+      <div class="datos">
+        <h2>fps555</h2>
+        <p>
+          Dispositivo wearable que permite ponerse y sacarse los lentes de sol
+          con un interruptor de 3 estados y un motorreductor.
+        </p>
+        <dl>
+          <dt>Dónde</dt>
+          <dd>FAAAD UDP, 2025</dd>
+          <dt>Equipo</dt>
+          <dd>Sebastián Sáez, Anaís Marchhausen, Santiago Gaete</dd>
+          <dt>Mi parte</dt>
+          <dd>Diseño de la PCB, modelado e impresión 3D y ergonomía</dd>
+        </dl>
+        <a
+          href="https://github.com/disenoUDP/dis8644-2025-1-proyectos/tree/main/00-examen/grupo-06"
+          target="_blank"
+          >Ver documentación</a
+        >
+      </div>
+
+      <div class="fotos">
+        <!-- lo que está más abajo en el código queda encima -->
+        <div class="collage">
+          <img
+            src="img/fps/fps-pcb.jpg"
+            alt="Placa roja con sus componentes"
+            style="left: -5%; top: 0%; width: 70%; rotate: -3deg"
+          />
+          <img
+            src="img/fps/fps-proto.jpg"
+            alt="Circuito de prueba en protoboard"
+            style="left: 42%; top: 60%; width: 58%; rotate: 3deg"
+          />
+          <img
+            src="img/fps/cara-3.webp"
+            alt="Persona de lado usando los lentes con motor"
+            style="left: 58%; top: 0%; width: 46%; rotate: 4deg"
+          />
+          <img
+            src="img/fps/cara-2.webp"
+            alt="La misma persona haciendo una mueca"
+            style="left: -8%; top: 39%; width: 42%; rotate: -5deg"
+          />
+          <img
+            src="img/fps/cara-1.webp"
+            alt="Persona sonriendo con los lentes puestos"
+            style="left: 22%; top: 24%; width: 48%; rotate: 2deg"
+          />
+          <img
+            src="img/fps.webp"
+            alt="Lentes de sol montados en un arnés con motor"
+            style="left: 64%; top: 31%; width: 36%; rotate: 8deg"
+          />
+          <p style="left: 60%; top: 90%; width: 42%; rotate: -2deg">
+            El servomotor no funcionó con ninguno de los circuitos que probamos. Cambiamos a un motor común y un chip 555.
+          </p>
+        </div>
+      </div>
+
+      <button
+        class="cerrar"
+        onclick="cerrarProyecto('fps')"
+        aria-label="Cerrar"
+      >
+        ×
+      </button>
+    </dialog>
+
+    <dialog id="rainy">
+      <div class="datos">
+        <h2>rainyDays</h2>
+        <p>
+          Acompañante de estudio programado en p5.js, con música, sonidos de
+          lluvia y estímulos leves que ayudan a mantener la concentración.
+        </p>
+        <dl>
+          <dt>Año</dt>
+          <dd>2025</dd>
+          <dt>Hecho con</dt>
+          <dd>p5.js</dd>
+        </dl>
+        <a href="https://github.com/clifford1one/rainyDays" target="_blank"
+          >Ver documentación</a
+        >
+      </div>
+
+      <div class="fotos">
+        <figure>
+          <!-- un iframe muestra otra página dentro de esta. script.js le dice cuál -->
+          <iframe
+            id="marco-rainy"
+            title="rainyDays interactivo"
+            width="640"
+            height="360"
+          ></iframe>
+          <!-- <figcaption>
+            Haz clic en el dibujo y usa el teclado: 1, 2, 3 y 4 hacen llover; Q,
+            W, E y R abren los paraguas.
+          </figcaption> -->
+        </figure>
+      </div>
+
+      <button
+        class="cerrar"
+        onclick="cerrarProyecto('rainy')"
+        aria-label="Cerrar"
+      >
+        ×
+      </button>
+    </dialog>
+
+    <dialog id="paranoia">
+      <div class="datos">
+        <h2>feelMyParanoia</h2>
+        <p>
+          Mientras explora el entorno pestañea y se mueve en bucle, pero al
+          detectar a alguien cerca se detiene y queda mirando fijamente.
+        </p>
+        <dl>
+          <dt>Dónde</dt>
+          <dd>FAAAD UDP, 2025</dd>
+          <dt>Equipo</dt>
+          <dd>Félix Rodríguez, Santiago Gaete</dd>
+          <dt>Mi parte</dt>
+          <dd>Sistema de engranajes, modelado 3D, armado y bocetos</dd>
+          <dt>Hecho con</dt>
+          <dd>
+            3 servomotores, 2 sensores ultrasónicos, Arduino e impresión 3D
+          </dd>
+        </dl>
+        <a
+          href="https://github.com/disenoUDP/dis8645-2025-2-procesos/tree/main/00-proyecto-02/grupo-06"
+          target="_blank"
+          >Ver documentación</a
+        >
+      </div>
+
+      <div class="fotos">
+        <!-- lo que está más abajo en el código queda encima -->
+        <div class="collage" style="aspect-ratio: 4 / 5">
+          <img
+            src="img/paranoia/escritorio.webp"
+            alt="Escritorio lleno de piezas y herramientas"
+            style="left: -7%; top: 0%; width: 92%; rotate: -2deg"
+          />
+          <img
+            src="img/paranoia/robot-animado.webp"
+            alt="El robot mueve los ojos y mira a la cámara"
+            style="left: 64%; top: 3%; width: 36%; rotate: 4deg"
+          />
+          <img
+            src="img/paranoia/01-croquis.jpg"
+            alt="Croquis a mano de los ojos y la mesa"
+            style="left: -6%; top: 42%; width: 50%; rotate: -4deg"
+          />
+          <img
+            src="img/paranoia/03-render.jpg"
+            alt="Render blanco del mecanismo"
+            style="left: 46%; top: 50%; width: 52%; rotate: 3deg"
+          />
+          <img
+            src="img/paranoia/robot.webp"
+            alt="Robot rojo de engranajes con dos ojos"
+            style="left: 4%; top: 6%; width: 60%; rotate: -3deg"
+          />
+          <img
+            src="img/paranoia/02-engranajes.jpg"
+            alt="Mano acomodando engranajes impresos en 3D"
+            style="left: -6%; top: 73%; width: 52%; rotate: 3deg"
+          />
+          <img
+            src="img/paranoia/04-prueba.webp"
+            alt="Prototipo rojo del mecanismo en movimiento"
+            style="left: 66%; top: 66%; width: 34%; rotate: -4deg"
+          />
+          <img
+            src="img/paranoia/engranajes.webp"
+            alt="Dos engranajes rojos y un servomotor azul"
+            style="left: 34%; top: 64%; width: 34%; rotate: 8deg"
+          />
+          <img
+            src="img/paranoia/cremallera.webp"
+            alt="Engranajes con una cremallera"
+            style="left: -9%; top: 58%; width: 24%; rotate: -10deg"
+          />
+          <p style="left: 14%; top: 56%; width: 30%; rotate: -2deg">
+            Al principio reaccionaba al sonido. Los micrófonos nos dieron problemas y descartamos la idea.
+          </p>
+          <p style="left: 70%; top: 57%; width: 30%; rotate: 2deg">
+            Render del mecanismo con los sensores y la estructura.
+          </p>
+          <p style="left: 10%; top: 95%; width: 34%; rotate: -2deg">
+            Diseñé un mecanismo de engranajes para mover los distintos servos.
+          </p>
+          <p style="left: 54%; top: 95%; width: 30%; rotate: 2deg">
+            Sexta versión del mecanismo, ya con un movimiento fluido.
+          </p>
+        </div>
+      </div>
+
+      <button
+        class="cerrar"
+        onclick="cerrarProyecto('paranoia')"
+        aria-label="Cerrar"
+      >
+        ×
+      </button>
+    </dialog>
+
     <!-- [SCRIPTS] -->
   </body>
 </html>

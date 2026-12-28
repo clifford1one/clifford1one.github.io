@@ -1,0 +1,10 @@
+html, body {
+  margin: 0;
+  padding: 0;
+}
+/* !important porque p5 escribe el tamaño directo en el canvas */
+canvas {
+  display: block;
+  width: 100% !important;
+  height: auto !important;
+}

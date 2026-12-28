@@ -4,6 +4,10 @@
   --papel: #f2f0ec;
   --arena: #e5e0d8;
   --rojo: #e00000;
+
+  /* fuente del texto. Para probar otra: "Poppins", "Source Sans 3",
+     "Merriweather" o "Courier Prime" */
+  --letra: "Barlow";
 }
 
 /* eliminar margenes del navegador */
@@ -15,7 +19,7 @@
 body {
   background: var(--papel);
   color: var(--negro);
-  font-family: "Heebo", sans-serif;
+  font-family: var(--letra), sans-serif;
   line-height: 1.5;
 }
 
@@ -45,16 +49,16 @@ a {
 
   /* limitar proporciones imagenes */
   grid-template-columns: 1fr 1fr 1fr 1fr;
-  grid-template-rows: 60px 1fr 1fr 1fr;
+  grid-template-rows: 60px 1fr 1fr auto;
 
   /* diagrama de cuantas casillas ocupa cada tema */
   grid-template-areas:
-    "menu  menu  menu      menu"
-    "yo    yo    ego       vg"
-    "yo    yo    destacado fps"
-    "bio   rainy destacado contacto";
+    "menu  menu  menu menu"
+    "yo    yo    ego  fps"
+    "yo    yo    fmp  vg"
+    "bio   rainy fmp  contacto";
 }
-  
+
 /* aplica todo lo que esta dentro del div de grilla*/
 .grilla > * {
   background: var(--papel);
@@ -62,13 +66,285 @@ a {
 }
 
 /* aqui asigno el nombre ficticio del diagrama al nombre de la clase donde va*/
-header { grid-area: menu; }
-.entrada { grid-area: yo; }
-.ego { grid-area: ego; }
-.vg { grid-area: vg; }
-.fps { grid-area: fps; }
-.rainy { grid-area: rainy; }
-.destacado { grid-area: fmp; }
-.bio { grid-area: bio; }
-.contacto { grid-area: contacto; }
+header {
+  grid-area: menu;
+}
+.entrada {
+  grid-area: yo;
+}
+.ego {
+  grid-area: ego;
+}
+.vg {
+  grid-area: vg;
+}
+.fps {
+  grid-area: fps;
+}
+.rainy {
+  grid-area: rainy;
+}
+.fmp {
+  grid-area: fmp;
+}
+.bio {
+  grid-area: bio;
+}
+.contacto {
+  grid-area: contacto;
+}
+
+/* PROYECTOS: la foto arriba y el nombre abajo */
+.proyecto {
+  display: flex;
+  flex-direction: column;
+  overflow: hidden; /* corta lo que se sale de la celda*/
+}
+
+.proyecto img {
+  /* parte midiendo 0 y crece hasta ocupar lo que sobra.
+     Así la foto se adapta a la celda, y no la celda a la foto */
+  flex: 1 1 0px;
+  min-height: 0;
+  width: 100%;
+  object-fit: cover; /* recorta la foto en vez de deformarla */
+  background: var(--arena);
+}
+
+.proyecto span {
+  padding: 8px 14px;
+  font:
+    700 18px "Space Grotesk",
+    Arial,
+    sans-serif;
+  text-align: left;
+}
+
+.proyecto:hover span {
+  background: var(--negro);
+  color: var(--papel);
+}
+
+/* al pasar el mouse, la foto se cambia por la animación (si el proyecto tiene una) */
+.proyecto .animacion {
+  display: none; /* parte escondida */
+}
+
+.proyecto:hover .animacion {
+  display: block;
+}
+
+.proyecto:hover .foto {
+  display: none;
+}
+
+/* el robot en espejo: -1 da vuelta el ancho, 1 deja igual el alto */
+.fmp .animacion {
+  scale: -1 1;
+}
+
+/* esta foto no tiene fondo, así que se muestra entera */
+.fps img {
+  /* object-fit: contain; */
+  object-fit: cover;
+  object-position: center  42%;
+  /* padding: 10px; */
+  scale: 1.6; /* 1 = normal, 1.3 = 30% más grande */
+  transform-origin: 65% bottom; /* crece hacia arriba y no tapa el nombre */
+}
+
+/* DESTACADO: el marco rojo es el fondo del botón, que se asoma por el padding */
+/* .grilla > .fmp {
+  background: var(--rojo);
+  color: white;
+  padding: 6px;
+}  */
+
+/* MENÚ */
+header {
+  display: flex;
+  align-items: center;
+  padding: 0 20px;
+}
+
+header img {
+  width: 34px;
+}
+
+nav {
+  margin-left: auto; /* empuja el menú a la derecha */
+  display: flex;
+  gap: 22px;
+}
+
+nav button {
+  min-height: 44px; /* tamaño cómodo para tocar con el dedo */
+  font-weight: 500;
+}
+
+nav button:hover {
+  text-decoration: underline;
+}
+
+/* BIO Y CONTACTO */
+h1,
+h2 {
+  font-family: "Space Grotesk", Arial, sans-serif;
+  line-height: 1.1;
+}
+
+.bio,
+.contacto {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  padding: 16px 18px;
+}
+
+.bio h1 {
+  font-size: 24px;
+}
+
+.bio p {
+  font-size: 12px;
+}
+
+.contacto {
+  gap: 0; /* la separación la da el padding de cada link */
+}
+
+.contacto h2 {
+  font-size: 32px;
+  margin-bottom: 12px;
+}
+
+.contacto a {
+  overflow-wrap: anywhere; /* el correo se corta si no cabe */
+  padding: 4px 0;
+  font-weight: 500;
+  text-decoration: none; /* quita el subrayado */
+}
+
+.contacto a:hover {
+  color: var(--rojo);
+}
+
+/* FICHAS: cada una ocupa toda la pantalla */
+dialog {
+  width: 100%;
+  height: 100%;
+  max-width: none;
+  max-height: none;
+  padding: 0;
+  border: 0;
+  background: var(--papel);
+  color: var(--negro);
+}
+
+/* solo cuando está abierta, porque display le gana al cierre del dialog */
+dialog[open] {
+  display: grid;
+  grid-template-columns: 380px 1fr; /* textos a la izquierda, fotos a la derecha */
+}
+
+/* los textos se quedan quietos mientras las fotos bajan */
+.datos {
+  position: sticky;
+  top: 0;
+  align-self: start;
+  padding: 32px 28px;
+}
+
+.datos h2 {
+  font-size: 36px;
+  margin-bottom: 12px;
+}
+
+/* lista de datos: el título arriba y su valor abajo */
+.datos dl {
+  margin: 20px 0;
+}
+
+.datos dt {
+  font-weight: 500;
+  border-top: 2px solid var(--negro);
+  padding-top: 8px;
+}
+
+.datos dd {
+  padding-bottom: 12px;
+}
+
+.fotos {
+  background: var(--arena);
+  border-left: 2px solid var(--negro);
+  padding: 32px 10%;
+}
+
+.fotos figure {
+  margin-bottom: 40px;
+}
+
+.fotos img {
+  display: block;
+  max-width: 100%;
+  max-height: 80vh; /* una foto vertical no se pasa de la pantalla */
+}
+
+.fotos iframe {
+  display: block;
+  width: 100%; /* ocupa el ancho disponible... */
+  max-width: 640px; /* ...pero nunca más que su tamaño original */
+  height: auto;
+  aspect-ratio: 16 / 9; /* el alto se calcula solo, según el ancho */
+  border: 0; /* quita el borde que trae el navegador */
+}
+
+.fotos figcaption {
+  max-width: 560px;
+  margin-top: 10px;
+}
+
+/* COLLAGE: cada pieza se ubica con left, top, width y rotate en el HTML.
+   Son porcentajes, así todo se achica junto */
+.collage {
+  position: relative; /* las piezas se ubican respecto de esta caja */
+  aspect-ratio: 8 / 7;
+}
+
+.collage > * {
+  position: absolute;
+}
+
+.collage img {
+  max-height: none; /* anula el límite de .fotos img */
+}
+
+/* la experiencia, calzada en la pantalla negra del kiosco */
+.collage iframe {
+  position: absolute;
+  left: 20%;
+  top: 14.6%;
+  width: 60.7%;
+  max-width: none;
+}
+
+/* las frases, como papelitos pegados */
+.collage p {
+  padding: 6px 10px;
+  background: var(--papel);
+  font-size: 14px;
+  line-height: 1.3;
+}
+
+.cerrar {
+  position: fixed; /* siempre a la vista, aunque bajes */
+  top: 14px;
+  right: 24px;
+  width: 46px;
+  height: 46px;
+  font-size: 24px;
+  background: var(--papel);
+  border: 2px solid var(--negro);
+  border-radius: 50%;
 }

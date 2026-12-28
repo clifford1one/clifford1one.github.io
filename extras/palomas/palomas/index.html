@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Palomas</title>
+  <link href="https://fonts.googleapis.com/css2?family=Heebo:wght@400;500&family=Space+Grotesk:wght@500;700&display=swap" rel="stylesheet">
+
+  <!-- SOLO PARA VERLA SOLA: tu style.css ya tiene todo esto, no lo copies -->
+  <style>
+    :root {
+      --negro: #171412;
+      --papel: #f2f0ec;
+      --arena: #e5e0d8;
+      --rojo: #e00000;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+    }
+
+    body {
+      background: var(--papel);
+      color: var(--negro);
+      font-family: Heebo, Arial, sans-serif;
+      line-height: 1.5;
+    }
+
+    button {
+      background: none;
+      border: 0;
+      padding: 0;
+    }
+
+    /* una celda de mentira, para ver cómo se achica */
+    .grilla {
+      padding: 60px 20px;
+    }
+
+    .grilla > .entrada:not(.completa) {
+      position: relative;
+      height: 480px;
+      max-width: 640px;
+    }
+  </style>
+
+  <!-- COPIAR 1: va en el head, debajo de tu style.css -->
+  <link rel="stylesheet" href="entrada.css">
+</head>
+<body>
+
+<main class="grilla">
+
+  <!-- COPIAR 2: reemplaza la celda grande de tu grilla -->
+  <section class="entrada completa" id="entrada">
+    <p class="cartel"><b>¡Cuidado!</b> La rosada es alérgica al pan</p>
+
+    <!-- las palomas y las migas las crea entrada.js -->
+
+    <!-- en el celular no hay cursor, así que el pan se ve aquí -->
+    <button class="pan"><img src="img/pan.png" alt="Tirar pan"></button>
+  </section>
+  <!-- FIN DE COPIAR 2 -->
+
+</main>
+
+<!-- COPIAR 3: va al final, justo antes de cerrar el body -->
+<script src="entrada.js"></script>
+</body>
+</html>

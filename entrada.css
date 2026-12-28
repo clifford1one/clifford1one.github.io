@@ -1,0 +1,186 @@
+/* LA ENTRADA: la bandada parte a pantalla completa y después ocupa su celda */
+
+.grilla > .entrada {
+  overflow: hidden;
+  text-align: center;
+  cursor: url("img/pan.png") 28 28, pointer; /* los números marcan el centro del pan */
+  isolation: isolate; /* las palomas se tapan entre ellas, pero no tapan el resto de la página */
+  container-type: size; /* permite usar cqmin: 1cqmin = 1% del lado más corto de esta caja */
+  view-transition-name: entrada; /* le dice al navegador qué animar */
+
+  /* dos colores sin degradado: la pared y el suelo */
+  background: linear-gradient(var(--arena) 50%, #cfc5b6 50%);
+}
+
+/* mientras tiene esta clase, tapa toda la pantalla */
+.grilla > .completa {
+  position: fixed;
+  inset: 0; /* pegada a los cuatro bordes */
+  z-index: 10;
+}
+
+::view-transition-group(entrada) {
+  animation-duration: 0.5s;
+}
+
+/* EL CARTEL: una hoja con un palo clavado en el suelo */
+
+.cartel {
+  position: absolute;
+  bottom: 60%;
+  left: 50%;
+  translate: -50%;
+  width: max-content;
+  max-width: 64cqmin;
+  padding: 2cqmin 3cqmin;
+  font-family: "Space Grotesk", sans-serif;
+  font-size: max(15px, 4.6cqmin);
+  line-height: 1.15;
+  text-wrap: balance; /* reparte el texto en líneas parejas */
+  background: white;
+  border: 3px solid var(--negro);
+  rotate: -2deg;
+
+  /* parte acostado en el suelo, no se ve */
+  transform-origin: 50% calc(100% + 14cqh);
+  transform: perspective(900px) rotateX(-90deg);
+  visibility: hidden;
+}
+
+/* se levanta como una página de libro, se pasa un poco y vuelve */
+.con-aviso .cartel {
+  transform: perspective(900px) rotateX(0);
+  visibility: visible;
+  transition: transform 0.6s cubic-bezier(0.3, 1.6, 0.6, 1);
+}
+
+.cartel b {
+  display: block;
+  color: var(--rojo);
+}
+
+/* el palo */
+.cartel::after {
+  content: "";
+  position: absolute;
+  top: 100%;
+  left: 50%;
+  width: 2cqmin;
+  height: 14cqh;
+  background: var(--negro);
+}
+
+/* LAS PALOMAS */
+
+.paloma {
+  position: absolute;
+  width: 23cqmin;
+  translate: -50%; /* su posición marca el centro, no el borde */
+  transform-origin: bottom;
+  perspective: 500px; /* da profundidad al giro */
+  transition: left 0.3s, bottom 0.3s;
+}
+
+/* la rosada cuando va por el pan: avanza de corrido */
+.corriendo {
+  transition: left 0.07s linear, bottom 0.07s linear;
+}
+
+/* la sombra se queda en el suelo mientras salta */
+.paloma::before {
+  content: "";
+  position: absolute;
+  bottom: -3%;
+  left: 15%;
+  width: 70%;
+  height: 12%;
+  border-radius: 50%;
+  background: rgb(23 20 18 / 0.2);
+}
+
+.salto {
+  position: relative;
+  transform-origin: bottom;
+}
+
+.paloma img {
+  display: block;
+  width: 100%;
+  image-rendering: pixelated; /* mantiene los píxeles nítidos */
+  transition: transform 0.25s;
+}
+
+.paloma img.izquierda {
+  transform: rotateY(180deg);
+}
+
+/* gira como papel y queda patas para arriba */
+.muerta .salto {
+  scale: 1 -1;
+  transform-origin: center;
+  animation: caer 0.9s;
+}
+
+@keyframes caer {
+  0% { scale: 1 1; transform: rotateY(0); }
+  60% { scale: 1 1; transform: translateY(-35%) rotateY(720deg); }
+  80% { scale: 1 -1; transform: translateY(0) rotateY(720deg); }
+  90% { scale: 1 -0.8; }
+  100% { scale: 1 -1; transform: rotateY(720deg); }
+}
+
+.miga {
+  position: absolute;
+  z-index: 100;
+  width: 6cqmin;
+  height: 6cqmin;
+  translate: -50%;
+  background: url("img/pan.png") center / contain;
+  image-rendering: pixelated;
+}
+
+/* EL PAN COMO BOTÓN: para celular y para quien navega con teclado */
+
+.pan {
+  position: absolute;
+  z-index: 101; /* sobre las palomas */
+  bottom: 2%;
+  left: 50%;
+  translate: -50%;
+  background: none; /* quita el fondo gris de los botones */
+  opacity: 0; /* con mouse no hace falta: el pan ya es el cursor */
+  cursor: inherit;
+}
+
+.pan img {
+  display: block;
+  width: 56px;
+  image-rendering: pixelated;
+}
+
+.pan:focus-visible {
+  opacity: 1;
+}
+
+/* pantallas táctiles: no tienen cursor */
+@media (hover: none) {
+  .pan {
+    opacity: 1;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .paloma,
+  .paloma img,
+  .con-aviso .cartel {
+    transition: none;
+  }
+
+  .muerta .salto {
+    animation: none;
+  }
+
+  ::view-transition-group(entrada) {
+    animation: none;
+  }
+}
