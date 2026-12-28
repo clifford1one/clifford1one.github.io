@@ -9,7 +9,7 @@ body {
   display: flex;
   flex-direction: column;
   overflow: hidden;
-  background: #e5e0d8;
+  background: #bbbdf6; /* el lila de la paloma, igual que la franja que viene abajo */
 }
 
 /* ocupa todo el ancho, pero deja al menos 80px para los botones.
